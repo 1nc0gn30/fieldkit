@@ -1,0 +1,39 @@
+Introducing FieldKit: The Open Architectural Standard for Physical AI.
+
+AI models have mastered chat boxes and code IDEs. But the real world doesn't happen at a desk.
+
+Frontline operators have greasy hands, wear gloves, and work in noisy, dynamic environments. FieldKit bridges neural vision and speech models into physical, hands-busy reality.
+
+Here is the breakdown of the framework, key terminology, and use cases:
+
+---
+
+1. The Paradigm Shift: Desktop AI vs. Physical AI
+• Desktop AI: Reactive. Sits at a desk, waits for text prompts, assumes unmetered Wi-Fi, uploads raw video to cloud servers.
+• FieldKit Physical AI: Proactive. Runs on smart glasses (Ray-Ban Meta, Android wearables), chest cams, and inspection drones. Speaks instructions before being asked, grounds actions spatially, and protects wearer privacy locally.
+
+2. Core Terminology & Architectural Invariants
+• Hands-Busy State: The operator's hands are occupied by tools, steering, or medical care. Voice & first-person vision are the primary interfaces.
+• Proactive Anticipation: The AI doesn't wait for a wake word. It tracks physical state against a task DAG and speaks the next step autonomously.
+• Spatial Grounding: Skeletal landmark tracking and 3D raycast bounding boxes verified with sub-127ms edge latency.
+• Voice Gating: Near-field acoustic attenuation isolating the operator's voice against machinery, engine noise, and wind.
+• Sovereign Biometric Vault: Zero cloud streaming of biometric or spatial audio. All cryptographic state is encrypted on-device.
+
+3. Real-World Mission Templates (Ready to Deploy)
+• Industrial Maintenance: 480V breaker Lockout/Tagout (LOTO) verification and centrifugal pump mechanical seal overhaul.
+• Tactical Medicine (TCCC): Care Under Fire extremity arterial hemorrhage control with high-and-tight CAT tourniquet torque verification.
+• Datacenter Security: Physical tamper sweeps, cage latch verification, and optical tap detection.
+
+4. Developer Tooling & Agent MCP
+• Python SDK: pip install -e sdk/python/
+• Interactive CLI: fieldkit run mission.yaml
+• Official MCP Server: Connect Claude, Cursor, Cline, or Hermes directly to physical missions via Model Context Protocol.
+
+Engineered by @1nc0gn30 • NullAI Platform (@NullAITech)
+100% open-source under MIT. Zero paywalls.
+
+Live Web Portal & Interactive Simulator:
+https://nullai-fieldkit.netlify.app
+
+GitHub Repository & RFC:
+https://github.com/NullAITech/fieldkit
