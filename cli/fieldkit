@@ -13,7 +13,7 @@ import os
 import sys
 import time
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "sdk", "python")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "sdk", "python")))
 
 from fieldkit import Mission, BoundingBox, LandmarkPoint, RaycastEvaluator, NearFieldVoiceGate, SovereignBiometricVault
 
@@ -82,7 +82,7 @@ def cmd_test_raycast(args):
 
     manipulating, conf = RaycastEvaluator.verify_manipulation(target, thumb, index)
     print(f"Target Bounding Box: [{target.ymin}, {target.xmin}, {target.ymax}, {target.xmax}] ({target.label})")
-    print(f"Pinch Centroid: ({thumb.x + index.x / 2:.2f}, {thumb.y + index.y / 2:.2f})")
+    print(f"Pinch Centroid: ({(thumb.x + index.x) / 2:.2f}, {(thumb.y + index.y) / 2:.2f})")
     print(f"Physical Pinch Detected: \033[32m{manipulating}\033[0m (Confidence: {conf * 100:.1f}%)")
 
 
