@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import List, Tuple, Optional
+from typing import Any, Dict, Tuple
 
 
 @dataclass
 class BoundingBox:
     """Normalized spatial bounding envelope: [ymin, xmin, ymax, xmax] in range 0.0 to 1.0."""
+
     ymin: float
     xmin: float
     ymax: float
@@ -30,6 +31,7 @@ class BoundingBox:
 @dataclass
 class LandmarkPoint:
     """MediaPipe style 3D skeletal landmark coordinate."""
+
     x: float
     y: float
     z: float = 0.0
@@ -37,9 +39,9 @@ class LandmarkPoint:
 
     def distance_to(self, other: LandmarkPoint) -> float:
         return math.sqrt(
-            (self.x - other.x) ** 2 +
-            (self.y - other.y) ** 2 +
-            (self.z - other.z) ** 2
+            (self.x - other.x) ** 2
+            + (self.y - other.y) ** 2
+            + (self.z - other.z) ** 2
         )
 
 
@@ -55,7 +57,9 @@ class GestureDetector:
         return dist < cls.PINCH_THRESHOLD
 
     @classmethod
-    def get_pinch_centroid(cls, thumb_tip: LandmarkPoint, index_tip: LandmarkPoint) -> Tuple[float, float]:
+    def get_pinch_centroid(
+        cls, thumb_tip: LandmarkPoint, index_tip: LandmarkPoint
+    ) -> Tuple[float, float]:
         return ((thumb_tip.x + index_tip.x) / 2.0, (thumb_tip.y + index_tip.y) / 2.0)
 
 
@@ -67,7 +71,7 @@ class RaycastEvaluator:
         cls,
         target_box: BoundingBox,
         thumb_tip: LandmarkPoint,
-        index_tip: LandmarkPoint
+        index_tip: LandmarkPoint,
     ) -> Tuple[bool, float]:
         """Returns (is_manipulating, confidence)."""
         is_pinching = GestureDetector.is_pinch(thumb_tip, index_tip)
@@ -79,3 +83,35 @@ class RaycastEvaluator:
         elif in_target:
             return False, 0.40
         return False, 0.0
+
+    @classmethod
+    def evaluate_pinch_targeting(
+        cls,
+        target_box: BoundingBox,
+        thumb_tip: LandmarkPoint,
+        index_tip: LandmarkPoint,
+    ) -> Dict[str, Any]:
+        """Run full 3D pinch-to-bounding-box targeting evaluation and return structured metrics."""
+        pinch_distance = thumb_tip.distance_to(index_tip)
+        is_pinching = pinch_distance < GestureDetector.PINCH_THRESHOLD
+        cx, cy = GestureDetector.get_pinch_centroid(thumb_tip, index_tip)
+        in_target = target_box.contains_point(cx, cy)
+        raycast_hit, raycast_confidence = cls.verify_manipulation(
+            target_box, thumb_tip, index_tip
+        )
+        return {
+            "raycast_hit": raycast_hit,
+            "raycast_confidence": raycast_confidence,
+            "is_pinching": is_pinching,
+            "pinch_distance": round(pinch_distance, 6),
+            "pinch_threshold": GestureDetector.PINCH_THRESHOLD,
+            "pinch_centroid": {"x": round(cx, 6), "y": round(cy, 6)},
+            "in_target_box": in_target,
+            "target_box": {
+                "ymin": target_box.ymin,
+                "xmin": target_box.xmin,
+                "ymax": target_box.ymax,
+                "xmax": target_box.xmax,
+                "label": target_box.label,
+            },
+        }

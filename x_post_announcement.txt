@@ -1,39 +1,35 @@
-Introducing FieldKit: The Open Architectural Standard for Physical AI.
+Introducing FieldKit v2.0.0: The Open Architectural Standard for Physical AI.
 
-AI models have mastered chat boxes and code IDEs. But the real world doesn't happen at a desk.
+AI models have mastered chat boxes and code IDEs. Real frontline work happens away from a desk.
 
-Frontline operators have greasy hands, wear gloves, and work in noisy, dynamic environments. FieldKit bridges neural vision and speech models into physical, hands-busy reality.
+Operators have greasy hands, wear gloves, and work in noisy, dynamic environments. FieldKit connects vision and speech models into physical, hands-busy operations.
 
-Here is the breakdown of the framework, key terminology, and use cases:
-
----
-
-1. The Paradigm Shift: Desktop AI vs. Physical AI
+1. Desktop AI vs. Physical AI
 • Desktop AI: Reactive. Sits at a desk, waits for text prompts, assumes unmetered Wi-Fi, uploads raw video to cloud servers.
-• FieldKit Physical AI: Proactive. Runs on smart glasses (Ray-Ban Meta, Android wearables), chest cams, and inspection drones. Speaks instructions before being asked, grounds actions spatially, and protects wearer privacy locally.
+• FieldKit Physical AI: Proactive. Runs on smart glasses, chest cams, and inspection drones. Speaks instructions before being asked, grounds actions spatially, and keeps biometric data encrypted locally.
 
-2. Core Terminology & Architectural Invariants
-• Hands-Busy State: The operator's hands are occupied by tools, steering, or medical care. Voice & first-person vision are the primary interfaces.
-• Proactive Anticipation: The AI doesn't wait for a wake word. It tracks physical state against a task DAG and speaks the next step autonomously.
-• Spatial Grounding: Skeletal landmark tracking and 3D raycast bounding boxes verified with sub-127ms edge latency.
-• Voice Gating: Near-field acoustic attenuation isolating the operator's voice against machinery, engine noise, and wind.
-• Sovereign Biometric Vault: Zero cloud streaming of biometric or spatial audio. All cryptographic state is encrypted on-device.
+2. Core Architectural Invariants
+• Hands-Busy State: Voice and first-person vision act as primary interfaces while hands hold tools or medical gear.
+• Proactive Anticipation: Tracks physical state against a deterministic acyclic DAG and announces the next step automatically.
+• Spatial Grounding: Skeletal pinch raycasting against 3D bounding boxes with sub-127ms edge budget.
+• Fail-Closed Voice Gating: Near-field acoustic proximity ([0.0, 1.0] m) and enrolled wearer voiceprint cosine similarity.
+• Sovereign Biometric Vault: On-device AES-256-GCM encryption with memory zeroization and zero cloud egress.
 
-3. Real-World Mission Templates (Ready to Deploy)
-• Industrial Maintenance: 480V breaker Lockout/Tagout (LOTO) verification and centrifugal pump mechanical seal overhaul.
-• Tactical Medicine (TCCC): Care Under Fire extremity arterial hemorrhage control with high-and-tight CAT tourniquet torque verification.
-• Datacenter Security: Physical tamper sweeps, cage latch verification, and optical tap detection.
+3. Canonical Mission Templates (YAML)
+• Industrial Maintenance: 480V breaker Lockout/Tagout (LOTO) and centrifugal pump mechanical seal overhaul.
+• Tactical Medicine (TCCC): Care Under Fire extremity arterial hemorrhage control with CAT tourniquet verification.
+• Datacenter Security: Physical tamper sweeps, cage latch verification, and inline hardware tap detection.
 
-4. Developer Tooling & Agent MCP
-• Python SDK: pip install -e sdk/python/
-• Interactive CLI: fieldkit run mission.yaml
-• Official MCP Server: Connect Claude, Cursor, Cline, or Hermes directly to physical missions via Model Context Protocol.
+4. Developer Tooling & Hardened MCP Server
+• Python SDK: pip install -e .
+• Interactive CLI: fieldkit run templates/industrial-repair/mission.yaml
+• Portable MCP Server (10 SDK tools): fieldkit-mcp --stdio
 
-Engineered by @1nc0gn30 • NullAI Platform (@NullAITech)
+Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform
 100% open-source under MIT. Zero paywalls.
 
 Live Web Portal & Interactive Simulator:
-https://nullai-fieldkit.netlify.app
+https://nullai.tech/fieldkit
 
 GitHub Repository & RFC:
 https://github.com/NullAITech/fieldkit

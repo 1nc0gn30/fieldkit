@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FieldKit · The Open Standard for Physical AI Operations</title>
-<meta name="description" content="FieldKit is the sovereign open architecture and operational standard for physical AI. Bridging artificial intelligence out of static chat boxes and into hands-busy, real-world frontline reality.">
-<link rel="canonical" href="https://fieldkit.nullai.tech/">
-<meta name="keywords" content="fieldkit, physical ai, edge ai standard, multimodal physical operations, ray-ban meta ai, wearable ai framework, proactive ai, nullai">
+<meta name="description" content="FieldKit is the open architectural specification, Python SDK, CLI, and hardened JSON-RPC 2.0 MCP server for hands-busy physical AI operations.">
+<link rel="canonical" href="https://nullai.tech/fieldkit">
+<meta name="keywords" content="fieldkit, physical ai, edge ai standard, multimodal physical operations, ray-ban meta ai, wearable ai framework, proactive ai, mcp server, nullai">
 
 <!-- OpenGraph & Twitter -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://fieldkit.nullai.tech/">
+<meta property="og:url" content="https://nullai.tech/fieldkit">
 <meta property="og:title" content="FieldKit · The Open Standard for Physical AI Operations">
-<meta property="og:description" content="Break AI out of browser chatboxes. An open standard for hands-busy, first-person perspective, proactive intelligence in physical reality.">
-<meta property="og:image" content="https://fieldkit.nullai.tech/assets/og.jpg">
+<meta property="og:description" content="Open architectural standard, Python SDK, CLI, and 10-tool JSON-RPC 2.0 MCP server for hands-busy, first-person proactive physical AI.">
+<meta property="og:image" content="https://nullai.tech/fieldkit/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@1nc0gn30">
 <meta name="twitter:creator" content="@1nc0gn30">
 <meta name="twitter:title" content="FieldKit · Physical AI Operational Framework">
-<meta name="twitter:description" content="An open specification for proactive, hands-free edge AI that watches, anticipates, and acts in the real world.">
-<meta name="twitter:image" content="https://fieldkit.nullai.tech/assets/og.jpg">
+<meta name="twitter:description" content="Open specification, Python SDK, CLI, and hardened MCP server for proactive, hands-free edge AI.">
+<meta name="twitter:image" content="https://nullai.tech/fieldkit/assets/og.jpg">
 
 <link rel="stylesheet" href="style.css">
 
@@ -30,12 +30,13 @@
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://fieldkit.nullai.tech/#standard",
-      "name": "FieldKit Open Architectural Specification",
-      "url": "https://fieldkit.nullai.tech/",
+      "@id": "https://nullai.tech/fieldkit#standard",
+      "name": "FieldKit Open Architectural Specification & MCP Server",
+      "softwareVersion": "2.0.0",
+      "url": "https://nullai.tech/fieldkit",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux, Android, Embedded, Edge",
-      "description": "The open specification, runtime paradigm, and standard for deploying proactive, hands-free multimodal intelligence into physical reality.",
+      "description": "Open specification, Python SDK, CLI, and 10-tool JSON-RPC 2.0 stdio MCP server for deploying proactive, hands-free multimodal intelligence into physical operations.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -43,41 +44,42 @@
       },
       "creator": {
         "@type": "Person",
-        "name": "1nc0gn30",
-        "url": "https://1nc0gn30.si"
+        "name": "Neal Frazier",
+        "alternateName": "1nc0gn30",
+        "url": "https://github.com/1nc0gn30"
       },
       "publisher": {
         "@type": "Organization",
-        "name": "NullAI",
+        "name": "Neal Frazier Tech • NullAI Platform",
         "url": "https://nullai.tech"
       }
     },
     {
       "@type": "FAQPage",
-      "@id": "https://fieldkit.nullai.tech/#faq",
+      "@id": "https://nullai.tech/fieldkit#faq",
       "mainEntity": [
         {
           "@type": "Question",
           "name": "What is FieldKit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "FieldKit is an open architectural specification coined by 1nc0gn30 and engineered by the NullAI Platform to bring artificial intelligence out of static browser chatboxes and into hands-busy, real-world physical environments."
+            "text": "FieldKit is an open architectural specification, Python SDK, CLI, and JSON-RPC 2.0 MCP server engineered by Neal Frazier Tech (@1nc0gn30) for NullAI Platform to bring artificial intelligence into hands-busy, real-world physical environments."
           }
         },
         {
           "@type": "Question",
-          "name": "Why do we need a physical AI standard?",
+          "name": "How does FieldKit protect operator privacy and voice isolation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Traditional AI assumes a user sitting at a desk typing into a browser. Real-world physical operations involve greasy hands, dynamic first-person cameras (smart glasses, bodycams, drones), and the need for proactive anticipation where the AI speaks the next step before being asked."
+            "text": "FieldKit enforces a fail-closed near-field voice gate (0.0 to 1.0 meter acoustic proximity plus enrolled speaker cosine similarity) and encrypts biometric records locally using AES-256-GCM with zero cloud egress."
           }
         },
         {
           "@type": "Question",
-          "name": "How can developers contribute to FieldKit?",
+          "name": "Is FieldKit free and open access?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "FieldKit is 100% open-source under the MIT license. Developers can implement FieldKit edge clients, build hardware adapters, improve sensory gating algorithms, and submit RFCs on GitHub at github.com/NullAITech/fieldkit."
+            "text": "Yes. FieldKit is 100% free and open-source under the MIT license with zero paywalls, optional Buy Us a Coffee support, and full source available at github.com/NullAITech/fieldkit."
           }
         }
       ]
@@ -94,10 +96,10 @@
 
 <header class="bar">
   <a href="#top" class="logo-wrap">
-    <span class="logo-badge">STANDARD</span>
+    <span class="logo-badge">RFC v2.0</span>
     <span class="logo-title">FIELDKIT</span>
   </a>
-  <nav aria-label="Navigation">
+  <nav aria-label="Primary Navigation">
     <a href="#hud" class="nav-link">Live HUD</a>
     <a href="#why" class="nav-link">Why FieldKit</a>
     <a href="#pillars" class="nav-link">Pillars</a>
@@ -106,6 +108,7 @@
     <a href="#sdk" class="nav-link">SDK &amp; CLI</a>
     <a href="#mcp" class="nav-link">MCP Server</a>
     <a href="#contribute" class="nav-link">Contribute</a>
+    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle Light and Dark Theme">☀ Light</button>
     <a href="https://github.com/NullAITech/fieldkit" target="_blank" rel="noopener noreferrer" class="nav-link nav-cta">GitHub</a>
   </nav>
 </header>
@@ -113,11 +116,11 @@
 <main id="top">
 
   <section class="hero">
-    <div class="kicker">⣿ Coined by 1nc0gn30 · NullAI Platform</div>
+    <div class="kicker">⣿ Engineered by Neal Frazier Tech (@1nc0gn30) · NullAI Platform</div>
     <h1>The Open Standard for <span>Physical AI</span></h1>
     <p class="lede">
-      Artificial intelligence has mastered text boxes and code IDEs. 
-      <strong>FieldKit</strong> is the open architectural paradigm that brings intelligence into the physical, chaotic, hands-busy real world.
+      Artificial intelligence has mastered text boxes and code IDEs.
+      <strong>FieldKit v2.0</strong> is the open architectural specification, Python SDK, CLI, and 10-tool MCP server built for hands-busy physical operations.
     </p>
 
     <div class="hero-actions">
@@ -130,7 +133,7 @@
       <a href="#workbench" class="btn btn-secondary">
         Interactive Workbench
       </a>
-      <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="color:var(--g)">
+      <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-coffee">
         ☕ Buy Us a Coffee
       </a>
     </div>
@@ -140,7 +143,7 @@
       <div class="hud-topbar">
         <div class="hud-title-group">
           <span class="hud-live-tag">REAL-TIME FOV</span>
-          <span style="font-size:0.8rem; font-weight:700; color:#fff;">SKELETAL RAYCAST &amp; PINCH SIMULATOR</span>
+          <span class="hud-heading-text">SKELETAL RAYCAST &amp; PINCH SIMULATOR</span>
         </div>
         <div class="hud-targets">
           <button type="button" class="target-pill active" data-target="loto" title="Target 1: 480V Breaker (Key 1)">⚡ 480V Breaker</button>
@@ -154,14 +157,14 @@
       <!-- Sensor Pipeline Selector Bar -->
       <div class="hud-sensor-bar">
         <div class="sensor-pill-group">
-          <span style="color:var(--g); font-weight:700; font-size:0.70rem;">SENSOR RASTER:</span>
+          <span class="sensor-label">SENSOR RASTER:</span>
           <button type="button" class="sensor-pill active" data-mode="bayer">▦ BAYER 4x4</button>
           <button type="button" class="sensor-pill" data-mode="sobel">⬡ SOBEL EDGE</button>
           <button type="button" class="sensor-pill" data-mode="depth">◉ LiDAR DEPTH</button>
           <button type="button" class="sensor-pill" data-mode="thermal">◎ THERMAL IR</button>
           <button type="button" id="webcamBtn" class="webcam-btn" title="Stream your local camera directly into client-side shaders (100% on-device)">📷 WEBCAM INGEST</button>
         </div>
-        <div style="font-size:0.70rem; color:var(--fg-muted);">
+        <div class="hotkey-hint">
           HOTKEYS: <kbd>1-4</kbd> Target · <kbd>M</kbd> Mode · <kbd>SPACE</kbd> Advance Step
         </div>
       </div>
@@ -173,7 +176,7 @@
 
       <div class="hud-bottombar">
         <div id="hudInstruction" class="hud-instruction">AIM: 480V BREAKER #04 — Align thumb &amp; index to verify padlock shackle locked</div>
-        <div style="font-family:var(--mono); color:var(--fg-muted);">MOVE MOUSE TO AIM RAYCAST · PINCH TO LOCK</div>
+        <div class="hud-subhint">MOVE MOUSE TO AIM RAYCAST · PINCH TO LOCK</div>
       </div>
     </div>
 
@@ -184,12 +187,12 @@
           <h3>FieldKit Real-World Operating Architecture</h3>
           <p>Deterministic data flow between edge multimodal ingest, spatial grounding, on-device biometric security, and proactive voice dispatch.</p>
         </div>
-        <span class="spec-chip">RFC 2024-11 · OPEN STANDARD</span>
+        <span class="spec-chip">RFC-FK-001 · OPEN STANDARD</span>
       </div>
 
       <!-- Tier 1: Sensory Ingest -->
       <div class="flow-tier center">
-        <div class="flow-node" style="max-width:580px; width:100%;">
+        <div class="flow-node flow-node-wide">
           <div class="flow-node-top">
             <div class="flow-node-title">
               <span>👁️</span> 01. WEARABLE SENSORY INGEST
@@ -197,7 +200,7 @@
             <span class="flow-badge-live gold">STREAMING · 30 FPS</span>
           </div>
           <p class="flow-node-desc">
-            Raw camera frames, binaural audio streams, and 9-DoF IMU kinematics captured from smart glasses (Ray-Ban Meta, Android wearables), chest cams, or drones with real-time motion-stabilized ROI cropping.
+            Raw camera frames, binaural audio streams, and 9-DoF IMU kinematics captured from smart glasses, chest cams, or inspection drones with motion-stabilized ROI cropping.
           </p>
           <div class="flow-metric-row">
             <span class="flow-chip">1080p60 H.265</span>
@@ -221,15 +224,15 @@
             <div class="flow-node-title">
               <span>📐</span> 02. TEMPORAL GROUNDING ENGINE
             </div>
-            <span class="flow-badge-live cyan">TSM VALIDATED</span>
+            <span class="flow-badge-live cyan">DAG VALIDATED</span>
           </div>
           <p class="flow-node-desc">
-            21-point skeletal hand landmark raycasting against 3D volumetric targets. Evaluates pinch gestures, contact duration, and tool alignment against the deterministic mission DAG.
+            21-point skeletal hand landmark raycasting against 3D volumetric targets. Evaluates pinch gestures, object detections, and tool alignment against an acyclic mission DAG.
           </p>
           <div class="flow-metric-row">
             <span class="flow-chip">21-Pt Skeletal Mesh</span>
-            <span class="flow-chip">38ms Edge Inference</span>
-            <span class="flow-chip">Zero-Skip Interlock</span>
+            <span class="flow-chip">RaycastEvaluator</span>
+            <span class="flow-chip">Cycle-Checked DAG</span>
           </div>
         </div>
 
@@ -238,15 +241,15 @@
             <div class="flow-node-title">
               <span>🛡️</span> 03. SOVEREIGN BIOMETRIC VAULT
             </div>
-            <span class="flow-badge-live green">ENCLAVE SECURE</span>
+            <span class="flow-badge-live green">AES-256-GCM</span>
           </div>
           <p class="flow-node-desc">
-            Hardware-backed encryption enclave. Spectral near-field voice gating isolates wearer audio against ambient machinery noise. Zero unconfirmed cloud streaming of raw video or voiceprints.
+            On-device AES-256-GCM encryption with memory zeroization on clear and fail-closed near-field voice gating (0.0–1.0 m). Zero cloud transmission of raw video or voiceprints.
           </p>
           <div class="flow-metric-row">
             <span class="flow-chip">AES-256-GCM</span>
-            <span class="flow-chip">16-Band Speech Gate</span>
-            <span class="flow-chip">Local-First Enclave</span>
+            <span class="flow-chip">Fail-Closed Voice Gate</span>
+            <span class="flow-chip">Zero Egress</span>
           </div>
         </div>
       </div>
@@ -261,7 +264,7 @@
 
       <!-- Tier 3: Proactive Coach -->
       <div class="flow-tier center">
-        <div class="flow-node" style="max-width:580px; width:100%;">
+        <div class="flow-node flow-node-wide">
           <div class="flow-node-top">
             <div class="flow-node-title">
               <span>⚡</span> 04. PROACTIVE ANTICIPATION ENGINE
@@ -269,11 +272,11 @@
             <span class="flow-badge-live gold">DISPATCH READY</span>
           </div>
           <p class="flow-node-desc">
-            Synthesizes step completion from spatial grounding and speaks the next physical directive through bone-conduction audio before the operator has to ask. Hands-free operational autonomy.
+            Synthesizes step completion from spatial grounding and speaks the next physical directive through bone-conduction audio before the operator has to ask.
           </p>
           <div class="flow-metric-row">
             <span class="flow-chip">Neural Edge TTS</span>
-            <span class="flow-chip">Hands-Free Audio Directives</span>
+            <span class="flow-chip">Hands-Free Directives</span>
             <span class="flow-chip">Proactive DAG Transition</span>
           </div>
         </div>
@@ -288,7 +291,7 @@
     <section id="why" class="sec-head">
       <h2>The Shift: Desktop AI vs. Physical AI</h2>
       <p>
-        Software engineers build for desktop assumptions. Real frontline operators work in environments where typing is impossible.
+        Software engineers build for desktop assumptions. Frontline operators work in environments where typing is impossible.
       </p>
     </section>
 
@@ -310,7 +313,7 @@
           <tr>
             <td><strong>Interaction Loop</strong></td>
             <td class="col-old">Reactive: User must type or tap first</td>
-            <td class="col-new">Proactive: AI detects progress & speaks next step</td>
+            <td class="col-new">Proactive: AI detects progress &amp; speaks next step</td>
           </tr>
           <tr>
             <td><strong>Sensory Input</strong></td>
@@ -347,7 +350,7 @@
         </div>
         <h3>1. First-Person Sensory Ingest</h3>
         <p>
-          Ingests real-time video and audio from smart glasses (Ray-Ban Meta, Android wearables), chest cams, and inspection drones with motion-stabilized ROI cropping.
+          Ingests real-time video and audio from smart glasses, chest cams, and inspection drones with motion-stabilized ROI cropping.
         </p>
       </div>
 
@@ -358,18 +361,18 @@
         </div>
         <h3>2. Proactive Anticipation</h3>
         <p>
-          Instead of waiting for a wake-word or query, FieldKit tracks state changes against a mission checklist and speaks the next instruction before you have to ask.
+          Instead of waiting for a wake-word or query, FieldKit tracks state changes against an acyclic mission DAG and speaks the next instruction automatically.
         </p>
       </div>
 
       <div class="bento-card">
         <div class="card-top">
           <div class="card-glyph">🛡️</div>
-          <span class="hw-badge">HARDWARE ENCLAVE AES-256</span>
+          <span class="hw-badge">ON-DEVICE AES-256-GCM</span>
         </div>
         <h3>3. Sovereign Privacy Vault</h3>
         <p>
-          Zero passive recording. Video feeds remain local to edge memory. Audio streams are isolated to the wearer's voiceprint, and external transmissions require strict confirmation.
+          Zero passive recording. Biometric vectors remain encrypted locally with AES-256-GCM and fail-closed speaker voiceprint isolation.
         </p>
       </div>
 
@@ -380,7 +383,7 @@
         </div>
         <h3>4. Resilient Local-First Edge Execution</h3>
         <p>
-          Designed to function when cell towers drop. High-frequency safety checks and step validations execute on-device or via local relay, syncing state seamlessly when uplink restores.
+          Designed to operate when cell towers drop. High-frequency safety checks and step validations run on-device or via local relay, synchronizing state cleanly when uplink restores.
         </p>
       </div>
 
@@ -391,7 +394,7 @@
         </div>
         <h3>Mission-Driven State Machine</h3>
         <p>
-          Breaks complex tasks down into deterministic atomic checkpoints. If a step is skipped or performed out of order, FieldKit alerts the operator immediately.
+          Compiles complex procedures into cycle-validated checkpoints. Out-of-order transitions or missing safety verifications block progression immediately.
         </p>
       </div>
     </div>
@@ -400,7 +403,7 @@
     <section id="templates" class="sec-head">
       <h2>Open-Access Mission Templates</h2>
       <p>
-        Production-ready YAML task schemas ready to deploy into wearables, inspection drones, and field laptops.
+        Canonical YAML task schemas loaded directly by <code>Mission.from_yaml_file()</code> and <code>fieldkit_load_template</code>.
       </p>
     </section>
 
@@ -412,24 +415,24 @@
         </div>
         <h3>Industrial Pump Overhaul</h3>
         <p>
-          Lockout/Tagout (LOTO) 480V electrical verification, manifold zero-pressure gauge checks, star-pattern casing disassembly, and silicon-carbide mechanical seal seat inspection.
+          Lockout/Tagout (LOTO) 480V electrical verification, manifold zero-pressure gauge checks, star-pattern casing disassembly, and silicon-carbide mechanical seal inspection.
         </p>
         <p style="margin-top:12px;">
-          <a href="https://github.com/NullAITech/fieldkit/blob/main/templates/industrial-repair/mission.yaml" target="_blank" rel="noopener noreferrer" style="color:var(--g);text-decoration:none;font-size:0.85rem;">View YAML Spec →</a>
+          <a href="https://github.com/NullAITech/fieldkit/blob/main/templates/industrial-repair/mission.yaml" target="_blank" rel="noopener noreferrer" class="accent-link">View YAML Spec →</a>
         </p>
       </div>
 
       <div class="bento-card">
         <div class="card-top">
           <div class="card-glyph">🩸</div>
-          <span class="hw-badge">CoTCCC / MIL-STD</span>
+          <span class="hw-badge">CoTCCC / TRAUMA</span>
         </div>
         <h3>TCCC Care Under Fire</h3>
         <p>
-          Rapid extremity arterial hemorrhage control: threat suppression verification, rapid wound identification, high-and-tight CAT tourniquet placement, and windlass torque lock.
+          Rapid extremity arterial hemorrhage control: threat suppression verification, wound localization, high-and-tight CAT tourniquet placement, and windlass torque lock.
         </p>
         <p style="margin-top:12px;">
-          <a href="https://github.com/NullAITech/fieldkit/blob/main/templates/emergency-medical/mission.yaml" target="_blank" rel="noopener noreferrer" style="color:var(--g);text-decoration:none;font-size:0.85rem;">View YAML Spec →</a>
+          <a href="https://github.com/NullAITech/fieldkit/blob/main/templates/emergency-medical/mission.yaml" target="_blank" rel="noopener noreferrer" class="accent-link">View YAML Spec →</a>
         </p>
       </div>
 
@@ -440,10 +443,10 @@
         </div>
         <h3>Datacenter Tamper Sweep</h3>
         <p>
-          Physical layer security audits: biometric cage door latch verification, cold-aisle server tray tamper seal checks, inline hardware tap detection, and CRAC ambient temperature logging.
+          Physical layer security audits: biometric cage door latch verification, cold-aisle server tray tamper seal checks, inline hardware tap detection, and CRAC ambient logging.
         </p>
         <p style="margin-top:12px;">
-          <a href="https://github.com/NullAITech/fieldkit/blob/main/templates/security-inspection/mission.yaml" target="_blank" rel="noopener noreferrer" style="color:var(--g);text-decoration:none;font-size:0.85rem;">View YAML Spec →</a>
+          <a href="https://github.com/NullAITech/fieldkit/blob/main/templates/security-inspection/mission.yaml" target="_blank" rel="noopener noreferrer" class="accent-link">View YAML Spec →</a>
         </p>
       </div>
     </div>
@@ -452,7 +455,7 @@
     <section id="workbench" class="sec-head">
       <h2>Interactive Mission State Machine</h2>
       <p>
-        Simulate the temporal state transitions and proactive voice guidance experienced by frontline operators wearing smart glasses or chest rigs.
+        Step through real canonical FieldKit mission DAGs, validate SDK-compatible YAML manifests, and query the synchronous in-browser FieldKit engine.
       </p>
     </section>
 
@@ -466,8 +469,8 @@
       <!-- Interactive Mission DAG Node Visualizer -->
       <div class="dag-container" id="dagContainer">
         <div class="dag-header-row">
-          <span style="font-size:0.75rem; color:var(--g); font-weight:700; font-family:var(--mono);">TEMPORAL STATE MACHINE (DAG) CHECKPOINT TRACK</span>
-          <span style="font-size:0.70rem; color:var(--fg-muted); font-family:var(--mono);">CLICK ANY NODE TO GROUND STATE</span>
+          <span class="dag-heading">TEMPORAL STATE MACHINE (DAG) CHECKPOINT TRACK</span>
+          <span class="dag-subhint">CLICK ANY NODE TO GROUND STATE</span>
         </div>
         <div class="dag-track" id="dagTrack">
           <!-- Dynamically populated by app.js -->
@@ -476,25 +479,25 @@
 
       <div class="wb-panel">
         <div class="wb-col">
-          <div class="wb-label" id="wbStepBadge">CHECKPOINT: STEP_02_PRESSURE_BLEED · GAUGE_PI_104_DIAL</div>
-          <div class="wb-step-title" id="wbStepTitle">Step 2 of 4: Bleed Suction and Discharge Manifolds</div>
+          <div class="wb-label" id="wbStepBadge">CHECKPOINT: step_verify_zero_pressure · analog_dial_gauge</div>
+          <div class="wb-step-title" id="wbStepTitle">Step 2 of 5: Manifold Pressure Verification</div>
           <div class="wb-step-desc" id="wbStepDesc">
-            Ensure suction valve V-101 and discharge valve V-102 are sealed. Open the petcock bleed valve until the needle reads 0.0 PSI.
+            Look at the suction and discharge pressure gauges. Confirm needle reads zero psi.
           </div>
           <div class="wb-voice-bubble" id="wbVoiceText">
-            PROACTIVE AUDIO: "Manifold depressurized. 0.0 PSI confirmed. Proceed to casing removal."
+            PROACTIVE AUDIO: "Look at the suction and discharge pressure gauges. Confirm needle reads zero psi."
           </div>
           <div class="wb-controls">
             <button type="button" id="wbAdvanceBtn" class="wb-btn">Advance Physical Step [SPACE] →</button>
-            <button type="button" id="wbVoiceToggle" class="wb-btn secondary" title="Toggle client-side neural voice readout via Web Speech API">🗣️ Voice Coach: ON</button>
+            <button type="button" id="wbVoiceToggle" class="wb-btn secondary" title="Toggle client-side voice readout via Web Speech API">🗣️ Voice Coach: ON</button>
             <button type="button" id="wbResetBtn" class="wb-btn secondary">↺ Reset</button>
           </div>
         </div>
 
         <div class="wb-col">
           <div class="wb-label">LIVE TEMPORAL STATE MACHINE (TSM) JSON STREAM</div>
-          <pre style="background:rgba(0,0,0,0.8); border:1px solid var(--border-subtle); padding:14px; border-radius:4px; font-size:0.75rem; color:var(--green); overflow-x:auto;"><code id="wbJsonOutput">{
-  "framework": "FieldKit v1.0",
+          <pre class="code-box code-box-green"><code id="wbJsonOutput">{
+  "framework": "FieldKit v2.0.0",
   "status": "INITIALIZING..."
 }</code></pre>
         </div>
@@ -504,11 +507,11 @@
       <div class="yaml-builder-wrap" id="yamlBuilder">
         <div class="yaml-builder-header">
           <div>
-            <span style="font-size:0.88rem; color:#fff; font-weight:700; font-family:var(--display);">🛠️ Custom Mission YAML Builder &amp; RFC Validator</span>
-            <p style="font-size:0.78rem; color:var(--fg-muted); margin-top:2px;">Author custom frontline task DAGs, validate tolerances against the FieldKit RFC, and preview in real time.</p>
+            <span class="yaml-heading">🛠️ Canonical Mission YAML Builder &amp; SDK Validator</span>
+            <p class="yaml-subtext">Author SDK-compatible <code>schema_version</code> + <code>state_machine.steps</code> YAML DAGs ready for <code>Mission.from_yaml_file()</code>.</p>
           </div>
           <div class="yaml-templates-bar">
-            <span style="font-size:0.70rem; color:var(--g); font-weight:700;">PRESETS:</span>
+            <span class="sensor-label">PRESETS:</span>
             <button type="button" class="yaml-tpl-btn" data-tpl="loto">Pump LOTO</button>
             <button type="button" class="yaml-tpl-btn" data-tpl="tccc">TCCC CAT</button>
             <button type="button" class="yaml-tpl-btn" data-tpl="datacenter">Tamper Seal</button>
@@ -521,8 +524,8 @@
             <textarea id="yamlTextarea" class="yaml-textarea" spellcheck="false" aria-label="FieldKit Mission YAML Editor"></textarea>
           </div>
           <div class="yaml-editor-pane">
-            <pre id="yamlValidationConsole" class="yaml-validation-output" aria-live="polite"><code>// FieldKit RFC Validation Engine v1.0.0
-// Ready. Click "Validate against RFC" to inspect mission syntax.</code></pre>
+            <pre id="yamlValidationConsole" class="yaml-validation-output" aria-live="polite"><code>// FieldKit RFC-FK-001 Validation Engine v2.0.0
+// Ready. Click "Validate against RFC" to run DAG &amp; schema checks.</code></pre>
           </div>
         </div>
 
@@ -538,36 +541,39 @@
     <section id="sdk" class="sec-head">
       <h2>Open-Source Python SDK &amp; CLI Runtime</h2>
       <p>
-        Build custom wearable agents, parse state machines, and simulate raycasting on Linux, Android, and macOS.
+        Build custom wearable agents, validate mission DAGs, test 3D raycasting, and audit on-device encryption on Linux, Android, and macOS.
       </p>
     </section>
 
-    <div class="bento-card wide" style="margin: 0 auto 70px; background: rgba(8, 11, 16, 0.95); border: 1px solid var(--border);">
+    <div class="bento-card wide panel-card" style="margin: 0 auto 70px;">
       <div class="code-header">
-        <span style="color:var(--g); font-weight:700; font-size:0.95rem;">⚡ FieldKit CLI &amp; Python 3.9+ Engine</span>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <span class="spec-chip">Package: fieldkit-sdk v1.0.0</span>
-          <button type="button" class="copy-btn" data-copy="pip install -e sdk/python/ && fieldkit run templates/industrial-repair/mission.yaml">Copy Command</button>
+        <span class="panel-card-title">⚡ FieldKit CLI &amp; Python 3.9+ Engine</span>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="spec-chip">Package: fieldkit v2.0.0</span>
+          <button type="button" class="copy-btn" data-copy="pip install -e . && fieldkit --status --json">Copy Command</button>
         </div>
       </div>
-      <p style="color:var(--fg-muted); margin-bottom:16px; font-size:0.9rem;">
-        Run deterministic missions directly from your terminal or integrate the state machine, raycasting evaluator, and voice gate into your own edge application.
+      <p class="panel-card-desc">
+        Run deterministic missions directly from your terminal or pipe machine-readable JSON diagnostics with <code>--json</code> and <code>--no-color</code>.
       </p>
-      <div style="background:rgba(0,0,0,0.6); padding:16px; border-radius:6px; border:1px solid var(--border-subtle); font-family:var(--mono); font-size:0.82rem; overflow-x:auto;">
-        <pre style="color:var(--green); margin:0;"><code># Install SDK & CLI directly
-pip install -e sdk/python/
+      <div class="code-shell">
+        <pre class="code-green"><code># Install FieldKit SDK, CLI &amp; MCP console scripts
+pip install -e .
 
-# Run an interactive physical mission
+# Machine-readable CLI readiness check
+fieldkit --status --json
+
+# Run an interactive physical mission from canonical YAML
 fieldkit run templates/industrial-repair/mission.yaml
 
 # Test 3D skeletal hand raycast geometry
-fieldkit test-raycast
+fieldkit test-raycast --json
 
-# Verify on-device hardware enclave privacy vault
-fieldkit vault-audit</code></pre>
+# Audit local AES-256-GCM sovereign biometric vault
+fieldkit vault-audit --json</code></pre>
       </div>
       <p style="margin-top:14px;">
-        <a href="https://github.com/NullAITech/fieldkit/tree/main/sdk/python" target="_blank" rel="noopener noreferrer" style="color:var(--g); font-size:0.88rem; text-decoration:none;">
+        <a href="https://github.com/NullAITech/fieldkit/tree/main/sdk/python" target="_blank" rel="noopener noreferrer" class="accent-link">
           View Python SDK Documentation &amp; Reference Architecture →
         </a>
       </p>
@@ -577,28 +583,28 @@ fieldkit vault-audit</code></pre>
     <section id="mcp" class="sec-head">
       <h2>Official FieldKit MCP Server for AI Agents</h2>
       <p>
-        Bridge Claude, Cursor, Cline, OpenCode, and Hermes directly into physical operations via Model Context Protocol.
+        Connect Claude, Cursor, Cline, OpenCode, Hermes, and Zoth Studio directly to the live FieldKit SDK via hardened JSON-RPC 2.0 <code>stdio</code>.
       </p>
     </section>
 
-    <div class="bento-card wide" style="margin: 0 auto 70px; background: rgba(8, 11, 16, 0.95); border: 1px solid var(--border);">
+    <div class="bento-card wide panel-card" style="margin: 0 auto 70px;">
       <div class="code-header">
-        <span style="color:var(--g); font-weight:700; font-size:0.95rem;">🔌 MCP Stdio Bridge: fieldkit_mcp_server.py</span>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <span class="spec-chip">Protocol: 2024-11-05</span>
-          <button type="button" class="copy-btn" data-copy='{\n  "mcpServers": {\n    "fieldkit": {\n      "command": "python3",\n      "args": ["/path/to/fieldkit/mcp/fieldkit_mcp_server.py"]\n    }\n  }\n}'>Copy Config</button>
+        <span class="panel-card-title">🔌 Portable MCP Stdio Bridge: fieldkit-mcp --stdio</span>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="spec-chip">Protocol: 2024-11-05 · 10 Tools</span>
+          <button type="button" class="copy-btn" data-copy='{\n  "mcpServers": {\n    "fieldkit": {\n      "command": "fieldkit-mcp",\n      "args": ["--stdio"]\n    }\n  }\n}'>Copy Config</button>
         </div>
       </div>
-      <p style="color:var(--fg-muted); margin-bottom:16px; font-size:0.9rem;">
-        Exposes 6 standard tools allowing LLMs to orchestrate physical missions, evaluate camera bounding targets, track hands-busy states, and verify biometric vault isolation.
+      <p class="panel-card-desc">
+        Exposes 10 real SDK-backed tools (mission DAG lifecycle, real FOV target matching, 3D raycast hit testing, fail-closed voice gating, and live AES-256-GCM vault audits) plus 4 MCP resources.
       </p>
-      <div style="background:rgba(0,0,0,0.6); padding:16px; border-radius:6px; border:1px solid var(--border-subtle); font-family:var(--mono); font-size:0.82rem; overflow-x:auto;">
-        <pre style="color:var(--cyan); margin:0;"><code># Claude Desktop Integration (claude_desktop_config.json)
+      <div class="code-shell">
+        <pre class="code-cyan"><code># Portable MCP Host Integration (Claude Desktop / Cursor / Hermes / Zoth Studio)
 {
   "mcpServers": {
     "fieldkit": {
-      "command": "python3",
-      "args": ["/path/to/fieldkit/mcp/fieldkit_mcp_server.py"]
+      "command": "fieldkit-mcp",
+      "args": ["--stdio"]
     }
   }
 }</code></pre>
@@ -607,39 +613,43 @@ fieldkit vault-audit</code></pre>
       <!-- Live Interactive MCP Tester Console -->
       <div class="mcp-console-wrap">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
-          <span style="font-size:0.75rem; color:var(--cyan); font-weight:700; font-family:var(--mono);">⚡ LIVE MCP TOOL QUERY CONSOLE</span>
-          <span style="font-size:0.70rem; color:var(--fg-muted); font-family:var(--mono);">JSON-RPC 2.0 PROTOCOL</span>
+          <span class="mcp-console-title">⚡ SYNCHRONOUS IN-BROWSER FIELDKIT ENGINE CONSOLE</span>
+          <span class="dag-subhint">JSON-RPC 2.0 · v2.0.0 SCHEMA PARITY</span>
         </div>
         <div class="mcp-console-controls">
           <select id="mcpToolSelect" class="mcp-tool-select" aria-label="Select MCP Tool">
-            <option value="eval">fieldkit_evaluate_fov_frame</option>
-            <option value="progress">fieldkit_progress_step</option>
-            <option value="vault">fieldkit_vault_audit</option>
-            <option value="status">fieldkit_get_mission_status</option>
+            <option value="eval">fieldkit_evaluate_fov_frame (target match + 3D raycast)</option>
+            <option value="eval_mismatch">fieldkit_evaluate_fov_frame (mismatch rejection test)</option>
+            <option value="progress">fieldkit_progress_step (advance active DAG step)</option>
+            <option value="status">fieldkit_get_mission_status (live DAG state)</option>
+            <option value="raycast">fieldkit_verify_raycast (3D pinch-to-bbox)</option>
+            <option value="voice">fieldkit_verify_voice_gate (fail-closed acoustic gate)</option>
+            <option value="vault">fieldkit_vault_audit (honest runtime audit)</option>
+            <option value="list">fieldkit_list_missions (missions &amp; YAML templates)</option>
           </select>
-          <button type="button" id="mcpRunBtn" class="mcp-run-btn">Run MCP Tool Test ⚡</button>
+          <button type="button" id="mcpRunBtn" class="mcp-run-btn">Execute Tool ⚡</button>
         </div>
-        <pre style="background:rgba(0,0,0,0.85); border:1px solid var(--border-subtle); padding:14px; border-radius:5px; font-size:0.75rem; color:var(--cyan); overflow-x:auto;"><code id="mcpConsoleOutput">{
+        <pre class="code-box code-box-cyan"><code id="mcpConsoleOutput">{
   "jsonrpc": "2.0",
+  "id": 1,
   "result": {
-    "tool": "fieldkit_evaluate_fov_frame",
-    "status": "READY. Click 'Run MCP Tool Test' to query live engine."
+    "status": "READY — Select any FieldKit v2.0.0 MCP tool and click Execute Tool to run live client-side DAG/raycast/voice evaluation."
   }
 }</code></pre>
       </div>
 
       <p style="margin-top:14px;">
-        <a href="https://github.com/NullAITech/fieldkit/tree/main/mcp" target="_blank" rel="noopener noreferrer" style="color:var(--g); font-size:0.88rem; text-decoration:none;">
-          Explore MCP Server Documentation &amp; Tools →
+        <a href="https://github.com/NullAITech/fieldkit/tree/main/mcp" target="_blank" rel="noopener noreferrer" class="accent-link">
+          Explore MCP Server Documentation &amp; 10 Tools →
         </a>
       </p>
     </div>
 
     <!-- Contribute Call to Action -->
     <section id="contribute" class="contribute-box">
-      <h2>Shape the Next Era of AI Development</h2>
+      <h2>Build Open Physical AI Infrastructure</h2>
       <p>
-        We are moving beyond text prompts. Help build the open standard that connects neural models to physical tools, vehicles, medical kits, and field gear.
+        Extend the open specification connecting vision, speech, and state-machine agents to industrial hardware, emergency response kits, and field equipment.
       </p>
 
       <div class="hero-actions" style="margin-bottom:24px;">
@@ -653,9 +663,9 @@ fieldkit vault-audit</code></pre>
 
       <div class="badge-row">
         <span class="spec-chip">License: MIT Open Access</span>
-        <span class="spec-chip">Entity: NullAI Platform</span>
-        <span class="spec-chip">Author: 1nc0gn30</span>
-        <span class="spec-chip">Status: RFC Active</span>
+        <span class="spec-chip">Entity: Neal Frazier Tech • NullAI Platform</span>
+        <span class="spec-chip">Author: @1nc0gn30</span>
+        <span class="spec-chip">Release: v2.0.0</span>
       </div>
     </section>
 
@@ -664,13 +674,17 @@ fieldkit vault-audit</code></pre>
 </main>
 
 <footer>
-  <p>
-    FieldKit Open Architectural Standard · Engineered by <strong>1nc0gn30</strong> • 
-    <a href="https://nullai.tech">NullAI Platform</a> · 
-    <a href="https://github.com/NullAITech/fieldkit">GitHub Repository</a> · 
-    <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">☕ Buy Us a Coffee</a> · 
-    <span style="font-family:var(--mono); color:#94a3b8; font-size:0.80rem;" title="Solana Tip Address">SOL: GG2e...XoK</span>
+  <p class="footer-line">
+    FieldKit Open Architectural Standard · Engineered by <strong>Neal Frazier Tech (@1nc0gn30)</strong> •
+    <a href="https://nullai.tech" target="_blank" rel="noopener noreferrer">NullAI Platform</a> ·
+    <a href="https://github.com/NullAITech/fieldkit" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+    <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">☕ Buy Us a Coffee</a>
   </p>
+  <div class="footer-sol">
+    <span>Solana Tip:</span>
+    <code class="sol-address">GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK</code>
+    <button type="button" class="copy-btn" data-copy="GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK">Copy SOL</button>
+  </div>
 </footer>
 
 <script src="app.js"></script>

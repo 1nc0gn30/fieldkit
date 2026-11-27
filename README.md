@@ -1,9 +1,11 @@
 # FieldKit
 
-> **The Sovereign Framework & Standard for Bridging Artificial Intelligence into the Physical World.**
+> **The Open Architectural Standard & Runtime for Physical AI Operations.**
 >
-> Engineered by **1nc0gn30** (`@1nc0gn30`) • **NullAI Platform**  
-> Portal: [`https://nullai-fieldkit.netlify.app`](https://nullai-fieldkit.netlify.app) • Domain: [`nullai.tech`](https://nullai.tech)
+> Engineered by **Neal Frazier Tech (@1nc0gn30)** • **NullAI Platform**  
+> Portal: [`https://nullai.tech/fieldkit`](https://nullai.tech/fieldkit) • Domain: [`nullai.tech`](https://nullai.tech)
+
+![FieldKit Physical AI Operating Framework](./banner.png)
 
 ---
 
@@ -19,7 +21,7 @@
 │   PHYSICAL FOV   │               │   TEMPORAL GROUNDING  │             │  WEARER PRIVACY  │
 │  Camera / Audio  │               │   Sub-127ms Tracking  │             │  On-Device Vault │
 │  Sensors (Glasses│               │   State Transitions   │             │  Voice Isolation │
-│  Bodycam, Drone) │               │   Skeletal Overlays   │             │  AES-256 at Rest │
+│  Bodycam, Drone) │               │   Skeletal Overlays   │             │  AES-256-GCM     │
 └────────┬─────────┘               └───────────┬───────────┘             └─────────┬────────┘
          │                                     │                                   │
          └─────────────────────────────────────┼───────────────────────────────────┘
@@ -33,171 +35,133 @@
 
 ---
 
-## 1. Executive Definition: What is "FieldKit"?
+## 1. What It Does
 
-**FieldKit** is an open architectural specification, runtime paradigm, and software suite coined by **1nc0gn30**. 
+**FieldKit** is an open architectural specification, Python SDK, CLI runner, and hardened JSON-RPC 2.0 MCP server (`v2.0.0`) built for real-world physical AI workflows where operators have busy hands, dynamic first-person cameras, and strict on-device privacy requirements.
 
-It defines how foundation vision, speech, and multimodal intelligence models can break out of static browser chatboxes, server terminals, and IDE screens to operate **reliably, safely, and proactively in real-world physical environments**.
-
-Where traditional AI tooling assumes:
-1. A quiet office or desk environment,
-2. High-speed, unmetered, low-jitter Wi-Fi,
-3. A user with two free hands to type, tap, and click,
-4. A reactive request-response conversational loop (*"User asks ➔ Model responds"*),
-
-**FieldKit introduces the inverse reality for frontline edge operations**:
-1. **Hands-Busy Operations**: Hands are greasy, gloved, holding power tools, steering, or working delicate hardware.
-2. **First-Person POV Sensors**: Video feeds tilt, shake, occlude, and pan dynamically with the human head or body.
-3. **Proactive Anticipation**: The system observes state transitions across time and **acts/speaks without being prompted**.
-4. **Zero-Trust Physical Privacy**: Ambient bystanders, customer faces, and private property must never leak to unencrypted cloud databases.
+Where desktop AI tools assume a quiet office, two free hands, unmetered Wi-Fi, and reactive chat loops, **FieldKit** targets frontline operations:
+1. **Hands-Busy Operations**: Operators wear gloves, hold tools, steer vehicles, or perform medical procedures.
+2. **First-Person POV Sensors**: Video streams tilt, shake, occlude, and pan with the operator's head or body.
+3. **Proactive Anticipation**: A deterministic Directed Acyclic Graph (DAG) tracks physical milestones and speaks the next step automatically.
+4. **Zero-Egress Biometric Isolation**: Speaker voiceprints and identity records remain encrypted locally with AES-256-GCM (`cryptography`) and fail-closed acoustic gating.
 
 ---
 
-## 2. The Core Pillars of FieldKit
-
-FieldKit formalizes five non-negotiable architectural layers that every real-world AI implementation must satisfy:
+## 2. How It Works (Core Architectural Layers)
 
 ```
-[Layer 5] ── Proactive Orchestration Layer  (Meta Muse Wonder / Finite State Machines)
-[Layer 4] ── Spatial Grounding & Tracking    (Sub-127ms Bounding Boxes & MediaPipe Hand Rays)
-[Layer 3] ── Acoustic Isolation & Timbre    (Wearer-Only Voice Gating)
-[Layer 2] ── Local Cryptographic Isolation   (On-Device Biometric People Vault & KeyStore)
-[Layer 1] ── Sensor Ingestion & Transport   (DAT SDK 1.0.1, WebRTC, RTSP, BLE Low-Latency)
+[Layer 5] ── Proactive Orchestration Layer  (Deterministic Acyclic Mission DAG)
+[Layer 4] ── Spatial Grounding & Tracking    (3D Skeletal Pinch Raycasting & FOV Matching)
+[Layer 3] ── Acoustic Isolation & Timbre    (Fail-Closed Near-Field Voice Gate, 0.0–1.0 m)
+[Layer 2] ── Local Cryptographic Isolation   (AES-256-GCM Sovereign Biometric Vault)
+[Layer 1] ── Sensor Ingestion & Transport   (Wearable Camera, Audio, IMU Streams)
 ```
 
-### Pillar I — Proactive Anticipation (The Anti-Prompt)
-Standard AI waits for input. FieldKit systems track **Physical State Milestones**.
-* Given a goal (*e.g., "Replace hydraulic seal"*), FieldKit compiles a directed acyclic graph (DAG) of physical sub-states.
-* The vision system watches for spatial transitions (e.g., `RETAINER_RING_REMOVED`, `SEAL_SEATED`).
-* As soon as a milestone is confirmed, FieldKit issues the next procedural instruction directly to the wearer's spatial speakers—eliminating the need to ask *"What's next?"*.
-
-### Pillar II — Sub-130ms Spatial Grounding
-Real-world AI cannot rely on 2-second cloud round trips. FieldKit standardizes:
-* Micro-edge model streaming pipelines (e.g., Meta Muse Spark, TensorRT, vLLM).
-* First-person coordinate mapping translating pixel coordinates `[ymin, xmin, ymax, xmax]` into real 3D pointing vectors.
-* Skeletal hand-tracking intersection tests to verify which physical component the user's fingers are touching before validating a completed action.
-
-### Pillar III — Wearer-Only Acoustic Isolation (Voice Gate)
-In industrial and outdoor environments, ambient noise (machinery, chatter, wind, street noise) causes catastrophic false triggers in standard voice AI. FieldKit enforces:
-* **Near-Field Vocal Gating**: Calibrated acoustic thresholds that measure vocal proximity and spectral signatures.
-* **Bystander Rejection**: Even if a colleague next to the wearer shouts an instruction, the AI rejects the input unless it originates from the wearer's verified acoustic footprint.
-
-### Pillar IV — Zero-Leakage On-Device Biometric Vault
-Deploying cameras in public or semi-private workplaces creates massive surveillance risks. FieldKit mandates:
-* **Local-Only Biometric Embeddings**: Facial landmarks and body geometry vectors are processed on-device (via MediaPipe BlazeFace / FaceMesh) and stored strictly locally.
-* **Hardware-Backed Cryptography**: Stored vectors are encrypted at rest with **AES-256-GCM** using keys generated inside the hardware enclave (e.g., Android KeyStore / Apple Secure Enclave).
-* **Zero Cloud Face Storage**: Raw biometric video is never stored in central databases or used for unconsented model training.
-
-### Pillar V — Dual-Mode Presence (Companion vs. Silent Observer)
-FieldKit recognizes that workers fluctuate between deep focus and open troubleshooting:
-* **Silent Spotter Mode**: Zero visual distractions; the AI silently observes physical state changes and chimes in with short audio prompts only when necessary.
-* **Full-Duplex Companion Mode**: An interactive, low-latency conversational mode featuring 2D/3D viseme avatars (e.g. dynamic Fibonacci or morph target avatars) capable of conversational interruptions, humor, and complex diagnostic back-and-forth.
+* **Mission DAG Engine (`sdk/python/fieldkit/mission.py`)**: Loads canonical YAML mission files (`schema_version`, `state_machine.steps`, `verification_rules`, `terminal_states`), validates acyclicity on load and at runtime (`StateTransitionError`), and emits step lifecycle events.
+* **3D Skeletal Raycasting (`sdk/python/fieldkit/sensory.py`)**: Computes thumb-to-index pinch geometry and intersects the pinch centroid against normalized `[ymin, xmin, ymax, xmax]` hardware target bounding boxes (`RaycastEvaluator.evaluate_pinch_targeting`).
+* **Near-Field Voice Gate (`sdk/python/fieldkit/voice.py`)**: Enforces strict `[0.0, 1.0]` meter acoustic proximity bounds and fail-closed cosine similarity speaker verification against an enrolled wearer voiceprint.
+* **Biometric People Vault (`sdk/python/fieldkit/vault.py`)**: Uses `cryptography` AES-256-GCM with 256-bit keys, 96-bit random nonces, 128-bit auth tags, explicit memory zeroization on `clear()`, and honest key-management reporting (clearly distinguishing desktop Linux RAM keys from Android StrongBox / TEE enclaves).
 
 ---
 
-## 3. Flagship Implementations
+## 3. CLI & MCP Server Usage (`v2.0.0`)
 
-FieldKit is not just a theoretical standard; it powers production real-world projects:
+### Install / Run Portable Executables
+```bash
+# Install editable Python SDK & console entrypoints
+pip install -e .
 
-| Implementation | Description | Target Hardware |
-| :--- | :--- | :--- |
-| **[Spotter](https://github.com/NullAITech/nullai-fieldkit)** | Proactive smart-glasses co-pilot built for the Meta Global AI Developer Hackathon 2026. Guides mechanical and electronic repairs hands-free. | Ray-Ban Meta Smart Glasses (DAT SDK 1.0.1) + Pixel 10 Pro |
-| **FieldKit Relay Hub** | Ultra-low latency Android / Linux bridge daemon managing streaming WebRTC channels, local cryptographic vaults, and model endpoints. | Android AOSP / Linux Embedded |
+# Check FieldKit CLI readiness (machine-readable JSON)
+fieldkit --status --json
 
----
+# Run an interactive physical mission from canonical YAML
+fieldkit run templates/industrial-repair/mission.yaml
 
-## 4. Technical Architecture
+# Run 3D skeletal pinch raycast geometry check
+fieldkit test-raycast --json
 
-```
-                    ┌────────────────────────┐
-                    │ Ray-Ban Meta / Wearable │
-                    │ (Camera + Microphones) │
-                    └───────────┬────────────┘
-                                │ 1080p @ 30fps + Multi-Mic PCM
-                                ▼
-                    ┌────────────────────────┐
-                    │    FieldKit Relay Hub  │
-                    │   (Pixel 10 Pro / Host)│
-                    ├────────────────────────┤
-                    │ • Wearer Voice Gate    │
-                    │ • AES-256 People Vault │
-                    │ • MediaPipe Hands      │
-                    └───────────┬────────────┘
-                                │ WebRTC / Low-Latency Stream
-                                ▼
-         ┌──────────────────────────────────────────────┐
-         │          Multimodal Reasoning Core           │
-         ├──────────────────────┬───────────────────────┤
-         │ Meta Muse Spark 1.1  │ Meta Muse Wonder      │
-         │ (Spatial Grounding & │ (Procedural State DAG │
-         │  State Detection)    │  & Task Orchestration)│
-         └──────────────────────┴───────────────────────┘
-                                │
-                                ▼ Proactive Step Confirmation
-                    ┌────────────────────────┐
-                    │  Spatial Audio Prompt  │
-                    │ (Delivered to Glasses) │
-                    └────────────────────────┘
+# Audit local AES-256-GCM biometric vault
+fieldkit vault-audit --json
+
+# Launch hardened JSON-RPC 2.0 MCP server over stdio
+fieldkit-mcp --stdio
+# (or via CLI subcommand)
+fieldkit mcp --stdio
 ```
 
+### FieldKit MCP Server (10 Real SDK-Backed Tools)
+Check MCP server status with `fieldkit-mcp --status --json` or configure any MCP host (Claude Desktop, Cursor, Cline, Hermes Agent, Zoth Studio) using the portable command:
+
+```json
+{
+  "mcpServers": {
+    "fieldkit": {
+      "command": "fieldkit-mcp",
+      "args": ["--stdio"]
+    }
+  }
+}
+```
+
+| Tool | Capability |
+| :--- | :--- |
+| `fieldkit_create_mission` | Create a validated acyclic mission DAG with custom steps and safety rules. |
+| `fieldkit_load_template` | Load canonical YAML templates (`industrial_pump`, `tccc_tourniquet`, `datacenter_sweep`). |
+| `fieldkit_get_mission_status` | Query current step, progress percentage, verification rules, and elapsed time. |
+| `fieldkit_progress_step` | Advance to the next verified DAG checkpoint and emit the next audio cue. |
+| `fieldkit_evaluate_fov_frame` | Match detected POV objects against step `verification_rules` + optional 3D `RaycastEvaluator` hit test. |
+| `fieldkit_vault_audit` | Inspect live `SovereignBiometricVault` cryptography, key management, and zero-egress status. |
+| `fieldkit_verify_raycast` | Run direct 3D thumb/index pinch raycast intersection against a target bounding box. |
+| `fieldkit_verify_voice_gate` | Run fail-closed near-field distance (`0.0–1.0 m`) and speaker embedding verification. |
+| `fieldkit_list_missions` | List active, completed, and aborted missions plus available canonical YAML templates. |
+| `fieldkit_abort_mission` | Safely abort an active mission and record terminal safety state. |
+
+Set `FIELDKIT_STATE_DIR` to enable atomic (`0700`/`0600`) mission state persistence across MCP server restarts. See [mcp/README.md](./mcp/README.md) for full integration examples.
+
 ---
 
-## 5. Specification Standard: What Qualifies as "FieldKit-Compliant"?
-
-For a software system or hardware suite to be designated **FieldKit-Compliant**, it must adhere to the **FieldKit Manifesto**:
-
-1. **Non-Intrusive by Default**: Never require screen touches or text prompts to progress through a physical workflow.
-2. **Proactive State Awareness**: Vision models must detect real-world task progression without user prompting.
-3. **Hardware-Enforced Privacy**: User biometric data must be encrypted with device-bound hardware keys and never transmitted in plaintext.
-4. **Deterministic Noise Rejection**: Must maintain strict wearer voice isolation against ambient environmental sound.
-5. **Open & Sovereign**: 100% unlocked core functionality with zero paywalls or artificial subscription barriers.
-
----
-
-## 6. Directory Structure & Reference Design
+## 4. Repository Structure
 
 ```
 fieldkit/
-├── README.md                      # Complete FieldKit Specification & Standard
-├── SPECIFICATION.md               # Formal RFC-style architecture guidelines
-├── site/                          # Avant-Garde Uncommon Web Portal (webdev.teknium.io)
-│   ├── index.html                 # Semantic HTML5, Schema.org graph, Live HUD & Workbench
-│   ├── style.css                  # Pure CSS conic border beam, responsive triple-viewport
-│   └── app.js                     # Bayer 4x4 dither canvas, Braille tracker & WebAudio
-├── mcp/                           # Official FieldKit MCP Server for AI Agents
-│   ├── fieldkit_mcp_server.py     # Executable JSON-RPC stdio Model Context Protocol server
-│   └── README.md                  # Claude Desktop, Cursor & Hermes setup instructions
-├── sdk/python/                    # Python 3.9+ Edge SDK Runtime
-│   └── fieldkit/                  # Mission DAG, Sensory Ingest, Voice Gate, Biometric Vault
-├── cli/                           # Interactive Terminal Runner (fieldkit)
-├── templates/                     # Production-ready YAML Mission Task Schemas
-│   ├── industrial-repair/         # 480V LOTO & Centrifugal Mechanical Seal Overhaul
-│   ├── emergency-medical/         # TCCC Care Under Fire Extremity Tourniquet
-│   └── security-inspection/       # Datacenter Biometric & Anti-Tamper Seal Sweep
-├── architecture/
-│   ├── 01_sensor_transport.md     # DAT SDK, WebRTC, low-latency video pipelines
-│   ├── 02_spatial_grounding.md    # Sub-130ms bounding box & hand tracking spec
-│   ├── 03_voice_gating.md         # Acoustic near-field spectral isolation
-│   ├── 04_biometric_vault.md      # AES-256-GCM on-device KeyStore protocol
-│   └── 05_proactive_loop.md       # State-machine DAG & proactive coaching
+├── README.md                      # FieldKit overview, CLI & MCP guide
+├── SPECIFICATION.md               # Formal RFC-FK-001 operating specification
+├── pyproject.toml                 # Python packaging & console_scripts (fieldkit, fieldkit-mcp)
+├── bin/
+│   └── fieldkit-mcp               # Portable executable MCP server wrapper
+├── cli/
+│   └── fieldkit                   # Portable FieldKit CLI runner (run, test-raycast, vault-audit, mcp)
+├── mcp/
+│   ├── fieldkit_mcp_server.py     # Hardened JSON-RPC 2.0 stdio MCP server (10 SDK tools + resources)
+│   └── README.md                  # Host integration guide (Claude, Cursor, Hermes, Zoth Studio)
+├── sdk/python/
+│   ├── setup.py                   # fieldkit-sdk v2.0.0 setuptools manifest
+│   └── fieldkit/                  # mission.py, sensory.py, voice.py, vault.py, entrypoints.py
+├── templates/
+│   ├── industrial-repair/mission.yaml     # 480V LOTO & centrifugal pump mechanical seal overhaul
+│   ├── emergency-medical/mission.yaml     # TCCC Care Under Fire extremity tourniquet
+│   └── security-inspection/mission.yaml   # Datacenter biometric & anti-tamper seal sweep
+├── site/                          # Dual-theme offline-safe interactive FieldKit portal
+├── tests/
+│   ├── test_fieldkit.py           # SDK, YAML template, vault, voice-gate, and CLI tests
+│   └── test_mcp_protocol.py       # Subprocess JSON-RPC 2.0 stdio protocol & persistence tests
 └── docs/
-    ├── FAQ.md                     # Terminology breakdown & industry contrast
-    └── TERMINOLOGY.md             # Formal lexicon & 10 architectural definitions
+    ├── FAQ.md                     # Technical FAQ & industry contrast
+    └── TERMINOLOGY.md             # Formal lexicon & architectural definitions
 ```
 
 ---
 
-## 7. Origin & Attribution
+## 5. Origin, Support & Attribution
 
-**FieldKit** was conceived and engineered by **1nc0gn30**, founder of the **NullAI Platform**.
+Engineered by **Neal Frazier Tech (@1nc0gn30)** • **NullAI Platform**
 
-* **GitHub**: [@1nc0gn30](https://github.com/1nc0gn30)
-* **Organization**: [@NullAITech](https://github.com/NullAITech)
-* **Website**: [nullai.tech](https://nullai.tech)
+* **GitHub**: [@1nc0gn30](https://github.com/1nc0gn30) • [@NullAITech](https://github.com/NullAITech)
+* **Portal**: [https://nullai.tech/fieldkit](https://nullai.tech/fieldkit) • [https://nullai.tech](https://nullai.tech)
 * **Support**: [Buy Us a Coffee](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X) • Solana: `GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK`
 
 ---
 
 ## License
 
-MIT License. Open-source, open-access, sovereign software for the physical computing era.
+MIT License. 100% free, open-access, zero paywalls.

@@ -17,4 +17,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://fieldkit.nullai.tech/sitemap.xml
+Sitemap: https://nullai.tech/fieldkit/sitemap.xml

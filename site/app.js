@@ -3,6 +3,47 @@
 (() => {
   'use strict';
 
+  // --- 0. EDITORIAL IVORY LIGHT / OBSIDIAN DARK THEME CONTROLLER ---
+  const themeToggleBtn = document.getElementById('themeToggle');
+  function applyTheme(theme) {
+    const resolved = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = resolved;
+    if (themeToggleBtn) {
+      themeToggleBtn.textContent = resolved === 'light' ? '☾ Dark' : '☀ Light';
+      themeToggleBtn.setAttribute('aria-pressed', resolved === 'light' ? 'true' : 'false');
+    }
+  }
+  (function initTheme() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qTheme = params.get('theme');
+      if (qTheme === 'light' || qTheme === 'dark') {
+        applyTheme(qTheme);
+        return;
+      }
+      const saved = window.localStorage.getItem('fieldkit-theme');
+      if (saved === 'light' || saved === 'dark') {
+        applyTheme(saved);
+        return;
+      }
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        applyTheme('light');
+        return;
+      }
+    } catch (_) {}
+    applyTheme('dark');
+  })();
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try {
+        window.localStorage.setItem('fieldkit-theme', next);
+      } catch (_) {}
+    });
+  }
+
   // --- 1. SPATIALIZED 3D BINAURAL WEBAUDIO & NEURAL VOICE COACH ---
   let audioCtx = null;
   let sfxEnabled = true;
@@ -1075,82 +1116,149 @@
 
   renderMissionWorkbench();
 
-  // --- 6. IN-BROWSER MISSION YAML BUILDER & RFC VALIDATOR PLAYGROUND ---
+  // --- 6. IN-BROWSER CANONICAL MISSION YAML BUILDER & SDK-COMPATIBLE VALIDATOR ---
   const yamlTemplates = {
-    loto: `fieldkit_version: "1.0.0"
-mission_id: "industrial-pump-loto"
-author: "1nc0gn30"
+    loto: `schema_version: "2.0.0"
+mission_id: "fk-industrial-pump-seal-01"
+title: "Centrifugal Pump Mechanical Seal Overhaul"
+category: "industrial_maintenance"
+author: "Neal Frazier Tech (@1nc0gn30)"
 organization: "NullAI Platform"
 license: "MIT"
-tolerance_budget_ms: 127
-voice_isolation: true
 
-steps:
-  - id: "STEP_01_LOTO_SHACKLE"
-    checkpoint_name: "Verify 480V Breaker Padlock"
-    target_bounding_box: "480V_MCC_CUBICLE_4B"
-    required_hand_state: "PINCH_CONFIRMED"
-    proactive_directive: "Padlock verified locked. Zero residual voltage on transducer."
-  - id: "STEP_02_PRESSURE_BLEED"
-    checkpoint_name: "Manifold Pressure Bleed"
-    target_bounding_box: "GAUGE_PI_104_DIAL"
-    required_hand_state: "ALIGN_RAYCAST"
-    proactive_directive: "Suction manifold bled to zero PSI. Clear to extract casing bolts."`,
+requirements:
+  hands_busy: true
+  min_fov_fps: 30
+  near_field_voice_gate: true
+  max_turn_latency_ms: 120
 
-    tccc: `fieldkit_version: "1.0.0"
-mission_id: "emergency-tccc-cat"
-author: "1nc0gn30"
+state_machine:
+  initial_step: "step_lockout_tagout"
+  failure_step: "abort_safety_trip"
+  steps:
+    - id: "step_lockout_tagout"
+      name: "Electrical & Pressure Isolation (LOTO)"
+      prompt_speech: "Step one: Verify motor breaker is open and attach padlock to disconnect lever."
+      expected_action: "attach_padlock_to_breaker"
+      verification_rules:
+        visual_target: "breaker_switch_480v"
+        target_state: "locked_in_off_position"
+        pinch_detected: true
+      on_success: "step_verify_zero_pressure"
+    - id: "step_verify_zero_pressure"
+      name: "Manifold Pressure Verification"
+      prompt_speech: "Look at the suction and discharge pressure gauges. Confirm needle reads zero psi."
+      expected_action: "visual_check_gauge"
+      verification_rules:
+        visual_target: "analog_dial_gauge"
+        target_state: "needle_at_zero"
+      on_success: "mission_complete"
+  terminal_states:
+    mission_complete:
+      prompt_speech: "Seal replacement verified. Casing ready for torque-down."
+    abort_safety_trip:
+      prompt_speech: "SAFETY ALERT: Live voltage or residual pressure detected. Step back immediately."`,
+
+    tccc: `schema_version: "2.0.0"
+mission_id: "fk-tccc-tourniquet-protocol-01"
+title: "Tactical Combat Casualty Care (TCCC) Limb Hemorrhage"
+category: "emergency_medicine"
+author: "Neal Frazier Tech (@1nc0gn30)"
 organization: "NullAI Platform"
 license: "MIT"
-tolerance_budget_ms: 100
-voice_isolation: true
 
-steps:
-  - id: "STEP_01_COVER_VERIFY"
-    checkpoint_name: "Confirm Defilade & Cover"
-    target_bounding_box: "THREAT_SECTOR"
-    required_hand_state: "ALIGN_RAYCAST"
-    proactive_directive: "Cover established. Clear to deploy tourniquet."
-  - id: "STEP_02_WINDLASS_LOCK"
-    checkpoint_name: "Torque Lock Windlass Rod"
-    target_bounding_box: "CAT_WINDLASS_CLIP"
-    required_hand_state: "PINCH_CONFIRMED"
-    proactive_directive: "Distal pulse arrested. Windlass secured in retention clip."`,
+requirements:
+  hands_busy: true
+  min_fov_fps: 30
+  near_field_voice_gate: true
+  max_turn_latency_ms: 65
 
-    datacenter: `fieldkit_version: "1.0.0"
-mission_id: "datacenter-tamper-sweep"
-author: "1nc0gn30"
+state_machine:
+  initial_step: "step_threat_suppression"
+  failure_step: "abort_scene_unsafe"
+  steps:
+    - id: "step_threat_suppression"
+      name: "Confirm Care Under Fire Baseline"
+      prompt_speech: "Take cover or confirm hostile threat neutralized before casualty contact."
+      expected_action: "secure_perimeter"
+      verification_rules:
+        scene_stability: "sheltered"
+      on_success: "step_apply_tourniquet_high_tight"
+    - id: "step_apply_tourniquet_high_tight"
+      name: "Apply CAT Tourniquet High and Tight"
+      prompt_speech: "Apply CAT tourniquet two to three inches above bleeding site and lock windlass."
+      expected_action: "cinch_strap"
+      verification_rules:
+        visual_target: "cat_tourniquet_strap"
+      on_success: "mission_complete"
+  terminal_states:
+    mission_complete:
+      prompt_speech: "Tourniquet secured. Distal hemorrhage arrested."
+    abort_scene_unsafe:
+      prompt_speech: "ALERT: Scene compromised. Disengage immediately."`,
+
+    datacenter: `schema_version: "2.0.0"
+mission_id: "fk-physical-datacenter-audit-01"
+title: "Datacenter Physical Security & Tamper Sweep"
+category: "physical_security"
+author: "Neal Frazier Tech (@1nc0gn30)"
 organization: "NullAI Platform"
 license: "MIT"
-tolerance_budget_ms: 120
-voice_isolation: true
 
-steps:
-  - id: "STEP_01_CAGE_LATCH"
-    checkpoint_name: "Audit Biometric Cage Latch"
-    target_bounding_box: "SUITE_DOOR_STRIKE"
-    required_hand_state: "ALIGN_RAYCAST"
-    proactive_directive: "Biometric cage latch verified seated securely."
-  - id: "STEP_02_TAMPER_SEAL"
-    checkpoint_name: "Inspect Holographic Rack Seal"
-    target_bounding_box: "VOID_SEAL_RACK_04"
-    required_hand_state: "PINCH_CONFIRMED"
-    proactive_directive: "Rack 04 seal inspected. Zero void micro-patterns detected."`,
+requirements:
+  hands_busy: true
+  min_fov_fps: 30
+  near_field_voice_gate: true
+  privacy_vault_strict: true
 
-    custom: `fieldkit_version: "1.0.0"
+state_machine:
+  initial_step: "step_verify_badge_access_zone"
+  failure_step: "abort_security_breach"
+  steps:
+    - id: "step_verify_badge_access_zone"
+      name: "Scan Cage Biometric Entry"
+      prompt_speech: "Scan card reader and verify magnetic latch engagement behind you."
+      expected_action: "door_closure_check"
+      verification_rules:
+        visual_target: "maglock_strike_plate"
+      on_success: "step_inspect_rack_seals"
+    - id: "step_inspect_rack_seals"
+      name: "Audit Tamper-Evident Seals"
+      prompt_speech: "Inspect cold-aisle server tray tamper tape seals for void distortion."
+      expected_action: "visual_seal_inspection"
+      verification_rules:
+        visual_target: "tamper_tape_void_pattern"
+      on_success: "mission_complete"
+  terminal_states:
+    mission_complete:
+      prompt_speech: "Row audit complete. All tamper seals verified intact."
+    abort_security_breach:
+      prompt_speech: "SECURITY ALERT: Broken tamper seal or unauthorized implant detected."`,
+
+    custom: `schema_version: "2.0.0"
 mission_id: "custom-mission-01"
-author: "Frontline Developer"
-organization: "Your Organization"
+title: "Custom Frontline Inspection Mission"
+category: "general"
+author: "Neal Frazier Tech (@1nc0gn30)"
+organization: "NullAI Platform"
 license: "MIT"
-tolerance_budget_ms: 127
-voice_isolation: true
 
-steps:
-  - id: "STEP_01_INSPECT"
-    checkpoint_name: "Initial Visual Audit"
-    target_bounding_box: "EQUIPMENT_FRAME_01"
-    required_hand_state: "ALIGN_RAYCAST"
-    proactive_directive: "Visual inspection verified. Proceed to next checkpoint."`
+state_machine:
+  initial_step: "step_01_inspect"
+  failure_step: "abort_mission"
+  steps:
+    - id: "step_01_inspect"
+      name: "Initial Visual Audit"
+      prompt_speech: "Inspect equipment housing and confirm zero structural defects."
+      expected_action: "visual_inspection"
+      verification_rules:
+        visual_target: "equipment_frame_01"
+      on_success: "mission_complete"
+  terminal_states:
+    mission_complete:
+      prompt_speech: "Inspection verified complete."
+    abort_mission:
+      prompt_speech: "Mission aborted by operator."`
   };
 
   const yamlInput = document.getElementById('yamlTextarea');
@@ -1170,35 +1278,95 @@ steps:
         yamlInput.value = yamlTemplates[tpl];
         playBlip(900, 0.04, 'triangle');
         if (yamlConsole) {
-          yamlConsole.textContent = `// Loaded template: ${tpl.toUpperCase()}\n// Click "Validate against RFC" to run schema checks.`;
+          yamlConsole.textContent = `// Loaded canonical SDK template: ${tpl.toUpperCase()}\n// Click "Validate against RFC" to verify Mission.from_yaml_file() compatibility.`;
         }
       }
     });
   });
 
-  // Simple client-side FieldKit RFC validator
+  // Real client-side FieldKit RFC-FK-001 + DAG cycle validator matching Mission.from_yaml_file()
   function validateYamlContent(text) {
     const lines = text.split('\n');
-    let hasVersion = false;
+    let hasSchemaVersion = false;
     let hasMissionId = false;
+    let hasTitle = false;
+    let hasStateMachine = false;
     let hasSteps = false;
-    let stepCount = 0;
-    let stepsList = [];
+    const steps = [];
+    let currentStep = null;
 
-    lines.forEach(l => {
-      const trimmed = l.trim();
-      if (trimmed.startsWith('fieldkit_version:')) hasVersion = true;
+    lines.forEach(rawLine => {
+      const trimmed = rawLine.trim();
+      if (!trimmed || trimmed.startsWith('#')) return;
+      if (trimmed.startsWith('schema_version:')) hasSchemaVersion = true;
       if (trimmed.startsWith('mission_id:')) hasMissionId = true;
-      if (trimmed.startsWith('steps:')) hasSteps = true;
+      if (trimmed.startsWith('title:')) hasTitle = true;
+      if (trimmed.startsWith('state_machine:')) hasStateMachine = true;
+      if (trimmed === 'steps:') hasSteps = true;
       if (trimmed.startsWith('- id:')) {
-        stepCount++;
         const idVal = trimmed.replace('- id:', '').replace(/["']/g, '').trim();
-        stepsList.push(idVal);
+        currentStep = { id: idVal, name: '', prompt_speech: '', on_success: null };
+        steps.push(currentStep);
+      } else if (currentStep) {
+        if (trimmed.startsWith('name:')) {
+          currentStep.name = trimmed.replace('name:', '').replace(/["']/g, '').trim();
+        } else if (trimmed.startsWith('prompt_speech:')) {
+          currentStep.prompt_speech = trimmed.replace('prompt_speech:', '').replace(/["']/g, '').trim();
+        } else if (trimmed.startsWith('on_success:')) {
+          currentStep.on_success = trimmed.replace('on_success:', '').replace(/["']/g, '').trim();
+        }
       }
     });
 
-    const valid = hasVersion && hasMissionId && hasSteps && stepCount > 0;
-    return { valid, stepCount, stepsList, error: valid ? null : 'Missing fieldkit_version, mission_id, or steps array' };
+    const errors = [];
+    if (!hasSchemaVersion) errors.push('Missing top-level schema_version');
+    if (!hasMissionId) errors.push('Missing top-level mission_id');
+    if (!hasTitle) errors.push('Missing top-level title');
+    if (!hasStateMachine) errors.push('Missing state_machine: block');
+    if (!hasSteps || steps.length === 0) errors.push('Missing non-empty state_machine.steps array');
+
+    const stepIds = new Set();
+    const stepMap = new Map();
+    for (const s of steps) {
+      if (!s.id) errors.push('Found step missing id');
+      if (stepIds.has(s.id)) errors.push(`Duplicate step id '${s.id}'`);
+      stepIds.add(s.id);
+      stepMap.set(s.id, s);
+      if (!s.name) errors.push(`Step '${s.id}' missing required 'name'`);
+      if (!s.prompt_speech) errors.push(`Step '${s.id}' missing required 'prompt_speech'`);
+    }
+
+    // Cycle check over forward on_success edges
+    const terminals = new Set(['mission_complete', 'complete']);
+    const visitState = new Map();
+    for (const s of steps) {
+      let node = s.id;
+      const trail = new Set();
+      while (node) {
+        if (trail.has(node)) {
+          errors.push(`DAG cycle detected involving step '${node}'`);
+          break;
+        }
+        if (visitState.get(node) === 2) break;
+        trail.add(node);
+        const obj = stepMap.get(node);
+        const nxt = obj && obj.on_success ? obj.on_success : null;
+        if (!nxt || terminals.has(nxt)) break;
+        if (!stepMap.has(nxt)) {
+          errors.push(`Step '${node}' points to unknown on_success target '${nxt}'`);
+          break;
+        }
+        node = nxt;
+      }
+      trail.forEach(n => visitState.set(n, 2));
+    }
+
+    return {
+      valid: errors.length === 0,
+      stepCount: steps.length,
+      stepsList: steps.map(s => s.id),
+      errors
+    };
   }
 
   if (yamlValidateBtn && yamlInput && yamlConsole) {
@@ -1207,25 +1375,29 @@ steps:
       playConfirmChime();
 
       if (res.valid) {
-        yamlConsole.textContent = `[✓ RFC VALIDATION PASSED]
+        yamlConsole.textContent = `[✓ RFC-FK-001 & SDK DAG VALIDATION PASSED]
 ------------------------------------------------
-Protocol Standard: FieldKit RFC 2024-11
-Schema Invariants: SATISFIED (Strict DAG Mode)
-Atomic Steps Count: ${res.stepCount} Checkpoints
-Skeletal Tolerance: <127ms Frame Budget Enforced
+Schema Compatibility: Mission.from_yaml_file() v2.0.0
+DAG Acyclicity:       VERIFIED (0 cycles)
+Atomic Steps Count:   ${res.stepCount} Checkpoints
 Detected Checkpoints:
-${res.stepsList.map((id, i) => `  [${i+1}] ${id}`).join('\n')}
+${res.stepsList.map((id, i) => `  [${i + 1}] ${id}`).join('\n')}
 
-Result: 100% Ready for wearable edge execution.`;
+Result: Ready for fieldkit run & fieldkit-mcp execution.`;
       } else {
         yamlConsole.textContent = `[✗ RFC VALIDATION ERROR]
 ------------------------------------------------
-Failed: ${res.error}
-Ensure YAML includes:
-  fieldkit_version: "1.0.0"
+${res.errors.map(e => `• ${e}`).join('\n')}
+
+Required canonical structure:
+  schema_version: "2.0.0"
   mission_id: "your-id"
-  steps:
-    - id: "STEP_01"`;
+  title: "Mission Title"
+  state_machine:
+    steps:
+      - id: "step_01"
+        name: "Checkpoint Name"
+        prompt_speech: "Audio directive"`;
       }
     });
   }
@@ -1234,11 +1406,13 @@ Ensure YAML includes:
     yamlLoadBtn.addEventListener('click', () => {
       const res = validateYamlContent(yamlInput.value);
       if (!res.valid) {
-        alert('Please fix YAML validation errors before loading into 3D HUD.');
+        if (yamlConsole) {
+          yamlConsole.textContent = `[✗ CANNOT LOAD INTO HUD]\n${res.errors.map(e => `• ${e}`).join('\n')}`;
+        }
         return;
       }
       playConfirmChime();
-      speakProactiveDirective(`Custom mission loaded into 3D raycast simulator with ${res.stepCount} checkpoints.`);
+      speakProactiveDirective(`Custom mission validated with ${res.stepCount} checkpoints.`);
       const hudEl = document.getElementById('hud');
       if (hudEl) hudEl.scrollIntoView({ behavior: 'smooth' });
     });
@@ -1257,79 +1431,243 @@ Ensure YAML includes:
     });
   }
 
-  // --- 7. LIVE MCP PLAYGROUND LOGIC ---
+  // --- 7. SYNCHRONOUS IN-BROWSER FIELDKIT MCP ENGINE (MATCHES fieldkit_mcp_server.py v2.0.0) ---
   const mcpSelect = document.getElementById('mcpToolSelect');
   const mcpRunBtn = document.getElementById('mcpRunBtn');
   const mcpOutput = document.getElementById('mcpConsoleOutput');
 
-  const MCP_TOOL_MOCKS = {
-    eval: {
-      jsonrpc: "2.0",
-      id: "req-0491",
-      result: {
-        tool: "fieldkit_evaluate_fov_frame",
-        camera_id: "wearable_front_fov",
-        timestamp_ms: 1730856000120,
-        detected_targets: [
-          {
-            target_id: "LOTO-480V-BREAKER",
-            bounding_box: [120, 85, 340, 290],
-            confidence: 0.988,
-            aligned: true
-          }
-        ],
-        hands_busy: true,
-        pinch_contact_verified: true,
-        proactive_directive: "Lock confirmed on shackle. Proceed to suction valve bleed."
+  const localEngine = (() => {
+    const startedAt = Date.now();
+    let reqCounter = 0;
+    const steps = [
+      {
+        id: 'step_lockout_tagout',
+        name: 'Electrical & Pressure Isolation (LOTO)',
+        prompt_speech: 'Step one: Verify motor breaker is open and attach your physical lockout tag to the disconnect lever.',
+        expected_action: 'attach_padlock_to_breaker',
+        verification_rules: { visual_target: 'breaker_switch_480v', target_state: 'locked_in_off_position', pinch_detected: true }
+      },
+      {
+        id: 'step_verify_zero_pressure',
+        name: 'Manifold Pressure Verification',
+        prompt_speech: 'Look at the suction and discharge pressure gauges. Confirm needle reads zero psi.',
+        expected_action: 'visual_check_gauge',
+        verification_rules: { visual_target: 'analog_dial_gauge', target_state: 'needle_at_zero', gauge_reading_max: 0.0 }
+      },
+      {
+        id: 'step_loosen_casing_bolts',
+        name: 'Loosen Casing Bolts Star Pattern',
+        prompt_speech: 'Zero pressure confirmed. Use 19-millimeter socket to break the 6 casing bolts in a star pattern.',
+        expected_action: 'wrench_rotation',
+        verification_rules: { visual_target: 'hex_bolt_flange', minimum_manipulations: 6 }
       }
-    },
-    progress: {
-      jsonrpc: "2.0",
-      id: "req-0492",
-      result: {
-        tool: "fieldkit_progress_step",
-        mission_id: "industrial-repair",
-        previous_step: 1,
-        active_step: 2,
-        checkpoint: "STEP_02_PRESSURE_BLEED",
-        state: "IN_PROGRESS",
-        safety_interlocks_satisfied: true
-      }
-    },
-    vault: {
-      jsonrpc: "2.0",
-      id: "req-0493",
-      result: {
-        tool: "fieldkit_vault_audit",
-        hardware_enclave: "SE_ACTIVE",
-        cipher_suite: "AES-256-GCM",
-        biometric_voiceprints_stored: 1,
-        cloud_leakage_detected: false,
-        ephemeral_session_status: "ISOLATED_LOCAL_ONLY"
-      }
-    },
-    status: {
-      jsonrpc: "2.0",
-      id: "req-0494",
-      result: {
-        tool: "fieldkit_get_mission_status",
-        status: "RUNNING",
-        edge_runtime: "fieldkit-sdk v1.0.0",
-        p95_inference_ms: 38.4,
-        connected_peripherals: ["RayBan-Meta-G2", "Binaural-Mic-Array"]
-      }
+    ];
+    let stepIdx = 0;
+
+    function tokenize(s) {
+      return String(s || '').toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 3);
     }
-  };
+
+    function evaluatePinchTargeting(box, thumb, index) {
+      const dx = thumb.x - index.x;
+      const dy = thumb.y - index.y;
+      const dz = (thumb.z || 0) - (index.z || 0);
+      const pinchDistance = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      const isPinching = pinchDistance < 0.065;
+      const cx = (thumb.x + index.x) / 2;
+      const cy = (thumb.y + index.y) / 2;
+      const inBox = cx >= box.xmin && cx <= box.xmax && cy >= box.ymin && cy <= box.ymax;
+      const hit = isPinching && inBox;
+      const conf = hit ? 0.95 : (inBox ? 0.4 : 0.0);
+      return {
+        raycast_hit: hit,
+        raycast_confidence: conf,
+        is_pinching: isPinching,
+        pinch_distance: Number(pinchDistance.toFixed(6)),
+        pinch_threshold: 0.065,
+        pinch_centroid: { x: Number(cx.toFixed(6)), y: Number(cy.toFixed(6)) },
+        in_target_box: inBox,
+        target_box: box
+      };
+    }
+
+    function execute(actionKey) {
+      reqCounter += 1;
+      const t0 = performance.now();
+      const curr = steps[Math.min(stepIdx, steps.length - 1)];
+
+      if (actionKey === 'eval' || actionKey === 'eval_mismatch') {
+        const detected = actionKey === 'eval'
+          ? [curr.verification_rules.visual_target, 'padlock']
+          : ['banana', 'unicorn'];
+        const targetTokens = new Set([
+          ...tokenize(curr.verification_rules.visual_target),
+          ...tokenize(curr.expected_action),
+          ...tokenize(curr.name)
+        ]);
+        const matched = detected.filter(obj => tokenize(obj).some(t => targetTokens.has(t)));
+        const raycast = evaluatePinchTargeting(
+          { ymin: 0.2, xmin: 0.3, ymax: 0.6, xmax: 0.7, label: curr.verification_rules.visual_target },
+          { x: 0.45, y: 0.35, z: 0.01 },
+          { x: 0.47, y: 0.37, z: 0.01 }
+        );
+        const targetMatched = matched.length > 0;
+        const ready = targetMatched && raycast.raycast_hit;
+        const elapsedMs = Number((performance.now() - t0).toFixed(3));
+        return {
+          jsonrpc: '2.0',
+          id: reqCounter,
+          result: {
+            tool: 'fieldkit_evaluate_fov_frame',
+            mission_id: 'fk-industrial-pump-seal-01',
+            step_id: curr.id,
+            step_target: curr.name,
+            expected_visual_target: curr.verification_rules.visual_target,
+            detected_objects: detected,
+            matched_objects: matched,
+            target_matched: targetMatched,
+            hands_busy_verified: actionKey === 'eval',
+            ready_to_advance: ready,
+            raycast_hit: raycast.raycast_hit,
+            raycast_confidence: raycast.raycast_confidence,
+            evaluation_latency_ms: elapsedMs,
+            recommendation: ready
+              ? `Target '${curr.verification_rules.visual_target}' verified in operator FOV. Ready to call fieldkit_progress_step.`
+              : `Target mismatch: expected '${curr.verification_rules.visual_target}', detected ${JSON.stringify(detected)}. Re-center camera before advancing.`
+          }
+        };
+      }
+
+      if (actionKey === 'progress') {
+        const prev = curr;
+        stepIdx = (stepIdx + 1) % steps.length;
+        const next = steps[stepIdx];
+        return {
+          jsonrpc: '2.0',
+          id: reqCounter,
+          result: {
+            tool: 'fieldkit_progress_step',
+            mission_id: 'fk-industrial-pump-seal-01',
+            verified_step: prev.name,
+            active_step_id: next.id,
+            active_step_name: next.name,
+            progress: `${stepIdx + 1}/${steps.length}`,
+            prompt_speech: next.prompt_speech
+          }
+        };
+      }
+
+      if (actionKey === 'raycast') {
+        return {
+          jsonrpc: '2.0',
+          id: reqCounter,
+          result: {
+            tool: 'fieldkit_verify_raycast',
+            ...evaluatePinchTargeting(
+              { ymin: 0.2, xmin: 0.3, ymax: 0.6, xmax: 0.7, label: 'breaker_switch_480v' },
+              { x: 0.45, y: 0.35, z: 0.01 },
+              { x: 0.47, y: 0.37, z: 0.01 }
+            )
+          }
+        };
+      }
+
+      if (actionKey === 'voice') {
+        const enrolled = [1.0, 0.0, 0.0, 0.0];
+        const incoming = [0.99, 0.05, 0.0, 0.0];
+        const normIn = Math.sqrt(incoming.reduce((acc, v) => acc + v * v, 0));
+        const sim = incoming.reduce((acc, v, i) => acc + (v / normIn) * enrolled[i], 0);
+        const dist = 0.45;
+        const nearField = Number.isFinite(dist) && dist >= 0.0 && dist <= 1.0;
+        const speakerVerified = sim >= 0.82;
+        return {
+          jsonrpc: '2.0',
+          id: reqCounter,
+          result: {
+            tool: 'fieldkit_verify_voice_gate',
+            is_near_field: nearField,
+            estimated_distance_meters: dist,
+            max_distance_meters: 1.0,
+            voiceprint_enrolled: true,
+            speaker_verified: speakerVerified,
+            similarity_score: Number(sim.toFixed(6)),
+            min_similarity_threshold: 0.82,
+            gate_passed: nearField && speakerVerified,
+            fail_closed_policy: true
+          }
+        };
+      }
+
+      if (actionKey === 'vault') {
+        const hasWebCrypto = Boolean(window.crypto && window.crypto.subtle);
+        return {
+          jsonrpc: '2.0',
+          id: reqCounter,
+          result: {
+            tool: 'fieldkit_vault_audit',
+            standard: 'FieldKit RFC-FK-001 Section 4 (Biometric People Vault)',
+            has_cryptography: hasWebCrypto,
+            cipher: hasWebCrypto ? 'AES-256-GCM (WebCrypto SubtleCrypto)' : 'UNAVAILABLE',
+            key_management: 'IN_MEMORY_BROWSER_SESSION (Hardware KeyStore/StrongBox requires Android/TEE)',
+            enrolled_records: 0,
+            cloud_sync_enabled: false,
+            memory_zeroized_on_clear: true,
+            zero_egress: true,
+            zero_egress_compliance: 'PASSED'
+          }
+        };
+      }
+
+      if (actionKey === 'list') {
+        return {
+          jsonrpc: '2.0',
+          id: reqCounter,
+          result: {
+            tool: 'fieldkit_list_missions',
+            missions: [
+              {
+                mission_id: 'fk-industrial-pump-seal-01',
+                title: 'Centrifugal Pump Mechanical Seal Overhaul',
+                category: 'industrial_maintenance',
+                status: 'ACTIVE',
+                progress: `${stepIdx}/${steps.length}`,
+                current_step_id: curr.id
+              }
+            ],
+            available_templates: ['datacenter_sweep', 'industrial_pump', 'tccc_tourniquet'],
+            max_active_missions: 128
+          }
+        };
+      }
+
+      return {
+        jsonrpc: '2.0',
+        id: reqCounter,
+        result: {
+          tool: 'fieldkit_get_mission_status',
+          mission_id: 'fk-industrial-pump-seal-01',
+          title: 'Centrifugal Pump Mechanical Seal Overhaul',
+          category: 'industrial_maintenance',
+          status: 'ACTIVE',
+          progress: `${stepIdx + 1}/${steps.length}`,
+          progress_percentage: Number(((stepIdx / steps.length) * 100).toFixed(1)),
+          current_step: curr,
+          elapsed_seconds: Math.floor((Date.now() - startedAt) / 1000),
+          hands_busy_mode: true,
+          voice_gate_active: true
+        }
+      };
+    }
+
+    return { execute };
+  })();
 
   if (mcpRunBtn && mcpSelect && mcpOutput) {
     mcpRunBtn.addEventListener('click', () => {
       const selected = mcpSelect.value || 'eval';
       playConfirmChime();
-      mcpOutput.textContent = 'EXECUTING MODEL CONTEXT PROTOCOL QUERY...';
-      setTimeout(() => {
-        const res = MCP_TOOL_MOCKS[selected] || MCP_TOOL_MOCKS.eval;
-        mcpOutput.textContent = JSON.stringify(res, null, 2);
-      }, 120);
+      const res = localEngine.execute(selected);
+      mcpOutput.textContent = JSON.stringify(res, null, 2);
     });
   }
 
