@@ -983,6 +983,14 @@
   let activeMissionKey = 'industrial';
   let activeStepIndex = 1;
 
+  // Fleet rule: mission YAML is operator-editable data, never markup.
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function renderDagTrack() {
     const dagTrack = document.getElementById('dagTrack');
     if (!dagTrack) return;
@@ -1000,7 +1008,7 @@
         <div class="dag-node-badge">
           ${isCompleted ? '✓ VERIFIED' : (isActive ? '⚡ TRACKING' : '○ PENDING')}
         </div>
-        <div class="dag-node-title">Step ${s.num}: ${s.id}</div>
+        <div class="dag-node-title">Step ${esc(s.num)}: ${esc(s.id)}</div>
       `;
 
       node.addEventListener('click', () => {
