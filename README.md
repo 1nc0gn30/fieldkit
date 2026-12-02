@@ -44,6 +44,7 @@ Where desktop AI tools assume a quiet office, two free hands, unmetered Wi-Fi, a
 2. **First-Person POV Sensors**: Video streams tilt, shake, occlude, and pan with the operator's head or body.
 3. **Proactive Anticipation**: A deterministic Directed Acyclic Graph (DAG) tracks physical milestones and speaks the next step automatically.
 4. **Zero-Egress Biometric Isolation**: Speaker voiceprints and identity records remain encrypted locally with AES-256-GCM (`cryptography`) and fail-closed acoustic gating.
+5. **Shareable Mission Links**: `?mission=&step=` deep-links any mission checkpoint — a Copy Mission Link button with one-shot allowlisted prefill (200-char cap, step clamped).
 
 ---
 

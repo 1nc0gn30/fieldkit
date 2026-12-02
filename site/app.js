@@ -1104,6 +1104,58 @@
     });
   }
 
+  const MISSION_LINK_CAP = 200;
+  let missionLinkConsumed = false;
+
+  function missionLinkFor(key, step) {
+    const q = new URLSearchParams();
+    const mk = String(key || '').slice(0, MISSION_LINK_CAP);
+    if (mk && Object.prototype.hasOwnProperty.call(MISSIONS, mk)) q.set('mission', mk);
+    const st = Number.parseInt(String(step), 10);
+    if (Number.isInteger(st) && st >= 0) q.set('step', String(st));
+    const qs = q.toString();
+    return window.location.origin + window.location.pathname + (qs ? '?' + qs : '');
+  }
+
+  function applyMissionFromURL() {
+    if (missionLinkConsumed) return;
+    missionLinkConsumed = true;
+    let params = null;
+    try {
+      params = new URLSearchParams(window.location.search);
+    } catch (e) { return; }
+    const mk = String(params.get('mission') || '').slice(0, MISSION_LINK_CAP);
+    if (mk && Object.prototype.hasOwnProperty.call(MISSIONS, mk)) {
+      activeMissionKey = mk;
+      const steps = MISSIONS[mk].steps || [];
+      const st = Number.parseInt(params.get('step') || '', 10);
+      activeStepIndex = Number.isInteger(st) ? Math.min(Math.max(st, 0), Math.max(steps.length - 1, 0)) : 0;
+    }
+  }
+
+  function copyMissionLink(btn) {
+    const url = missionLinkFor(activeMissionKey, activeStepIndex);
+    const done = () => { if (btn) { const o = btn.textContent; btn.textContent = '✓ Link Copied'; setTimeout(() => { btn.textContent = o; }, 2000); } };
+    const warn = (msg) => { if (typeof showToast === 'function') showToast(msg); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(() => warn('Copy failed — clipboard permission denied.'));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        done();
+      } catch (e) {
+        warn('Copy failed — clipboard unavailable.');
+      }
+      ta.remove();
+    }
+  }
+
+  document.getElementById('btnCopyMissionLink').addEventListener('click', function () { copyMissionLink(this); });
+
   window.addEventListener('keydown', e => {
     if (e.code === 'Space' && ['BODY', 'SECTION'].includes(e.target.tagName)) {
       const wb = document.getElementById('workbench');
@@ -1122,6 +1174,7 @@
     );
   }
 
+  applyMissionFromURL();
   renderMissionWorkbench();
 
   // --- 6. IN-BROWSER CANONICAL MISSION YAML BUILDER & SDK-COMPATIBLE VALIDATOR ---

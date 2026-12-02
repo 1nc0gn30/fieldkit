@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fieldkit"
-version = "2.0.0"
+version = "2.1.0"
 description = "FieldKit Physical AI Operating Framework — Python SDK, CLI, and Hardened JSON-RPC 2.0 MCP Server"
 readme = "README.md"
 license = { text = "MIT" }
